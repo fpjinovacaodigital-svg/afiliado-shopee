@@ -13,10 +13,20 @@ declare global {
 
 const COURSE_PRICE_BRL = 47;
 const COURSE_NAME = 'Shopee Curso';
+const OWNER_PIXEL_ID = '1562187709080380';
+
+export type TrackedPaymentMethod =
+  | 'pix'
+  | 'credit_card'
+  | 'smart_installment'
+  | 'two_cards'
+  | 'card_and_pix';
 
 function getConfiguredPixelId(): string {
   const raw = (import.meta.env.VITE_META_PIXEL_ID || '').trim();
-  return /^\d{8,20}$/.test(raw) ? raw : '';
+  // Mantém estritamente o Pixel do dono (1562187709080380)
+  if (raw === OWNER_PIXEL_ID) return OWNER_PIXEL_ID;
+  return OWNER_PIXEL_ID;
 }
 
 let initialized = false;
@@ -74,7 +84,7 @@ export function trackInitiateCheckout(): void {
   });
 }
 
-export function trackAddPaymentInfo(paymentMethod: 'pix' | 'credit_card'): void {
+export function trackAddPaymentInfo(paymentMethod: TrackedPaymentMethod): void {
   if (!initMetaPixelDeferred() || !window.fbq) return;
   window.fbq('track', 'AddPaymentInfo', {
     content_name: COURSE_NAME,
@@ -84,6 +94,10 @@ export function trackAddPaymentInfo(paymentMethod: 'pix' | 'credit_card'): void 
   });
 }
 
+/**
+ * Dispara Purchase SOMENTE após venda completa aprovada (nunca no clique, nunca em aprovação parcial).
+ * Deduplicado por orderId único do pedido principal.
+ */
 export function trackApprovedPurchase(orderId: string): void {
   if (!initMetaPixelDeferred() || !window.fbq) return;
   const cleanId = orderId.trim();

@@ -27,6 +27,8 @@ const SUPPORTED_EVENTS = new Set([
   'dispute_defense_requested',
   'purchase_email_failed',
   'checkout_abandonment',
+  'smart_installment_paid',
+  'smart_installment_refused',
 ]);
 
 async function readRawBody(req: IncomingMessage): Promise<Buffer> {
@@ -41,6 +43,216 @@ function sendJson(res: ServerResponse, status: number, payload: unknown) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(JSON.stringify(payload));
+}
+
+async function processSingleOrderEvent(
+  event: string,
+  data: Record<string, unknown>
+): Promise<Record<string, unknown>> {
+  // Ramo separado para checkout_abandonment (sem data.id, status, amount ou customer)
+  if (event === 'checkout_abandonment') {
+    const email = String(data.customerEmail ?? '').trim().toLowerCase();
+    const offer = (data.offer as Record<string, unknown>) || {};
+    const offerId = String(offer.id ?? '');
+    const createdAt = String(data.createdAt ?? '');
+    const dedupeKey = `checkout_abandonment:${email}:${offerId}:${createdAt}`;
+
+    if (processedWebhookKeys.has(dedupeKey)) {
+      return { duplicate: true, event };
+    }
+    processedWebhookKeys.add(dedupeKey);
+    // Nunca loga e-mail completo nem corpo cru
+    console.info('[cakto-webhook] checkout_abandonment recorded', { offerId, createdAt });
+    return { event, recorded: true };
+  }
+
+  const orderId = String(data.id ?? '');
+  if (!orderId) {
+    return { warning: 'missing_order_id', event };
+  }
+
+  const parentOrder =
+    typeof data.parent_order === 'string' && data.parent_order.trim()
+      ? data.parent_order.trim()
+      : undefined;
+
+  const dedupeKey = `${event}:${orderId}`;
+  if (processedWebhookKeys.has(dedupeKey)) {
+    return { duplicate: true, event, orderId };
+  }
+  processedWebhookKeys.add(dedupeKey);
+
+  const amountCents = parseMoneyToCents(data.amount);
+  const rawStatus = String(data.status ?? '').toLowerCase();
+  const refusalCategory =
+    typeof data.refusal_category === 'string' && data.refusal_category.trim()
+      ? data.refusal_category.trim()
+      : undefined;
+  const nowIso = new Date().toISOString();
+
+  // Pix expirado: antes de recuperação, checa se purchase_approved já chegou ou se o pedido consta pago na Cakto
+  if (event === 'pix_expirado') {
+    const current = orderStates.get(orderId);
+    if (current?.status === 'paid' || processedWebhookKeys.has(`purchase_approved:${orderId}`)) {
+      return { event, orderId, note: 'already_paid_skipped_recovery' };
+    }
+
+    const cfg = getCaktoServerConfig();
+    if (cfg.configured) {
+      try {
+        const token = await getCaktoAccessToken();
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 2500);
+        const check = await fetch(`${CAKTO_API_BASE}/orders/${encodeURIComponent(orderId)}/`, {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: ctrl.signal,
+        });
+        clearTimeout(timer);
+        if (check.ok) {
+          const orderData = (await check.json()) as Record<string, unknown>;
+          if (orderData.status === 'paid' || orderData.status === 'approved') {
+            orderStates.set(orderId, {
+              orderId,
+              parentOrderId: parentOrder,
+              status: 'paid',
+              lastEvent: 'purchase_approved',
+              updatedAt: nowIso,
+              accessAction: 'grant_email_via_cakto',
+              allPartsPaid: true,
+            });
+            return { event, orderId, reconciledStatus: 'paid' };
+          }
+        }
+      } catch {
+        // Não bloqueia 200 OK na janela de 8s
+      }
+    }
+
+    orderStates.set(orderId, {
+      orderId,
+      parentOrderId: parentOrder,
+      status: 'expired',
+      lastEvent: event,
+      updatedAt: nowIso,
+      accessAction: 'pending',
+      allPartsPaid: false,
+    });
+    return { event, orderId, status: 'expired' };
+  }
+
+  // Compra aprovada: só libera acesso quando status do pedido completo está paid/approved (nunca parcial)
+  if (event === 'purchase_approved') {
+    const isCompletePaid = !rawStatus || rawStatus === 'paid' || rawStatus === 'approved';
+    const existing = orderStates.get(orderId);
+    orderStates.set(orderId, {
+      orderId,
+      parentOrderId: parentOrder,
+      status: isCompletePaid ? 'paid' : rawStatus,
+      lastEvent: event,
+      updatedAt: nowIso,
+      accessAction: isCompletePaid ? 'grant_email_via_cakto' : 'pending',
+      isMultipayment: existing?.isMultipayment,
+      allPartsPaid: isCompletePaid,
+      parts:
+        isCompletePaid && existing?.parts
+          ? existing.parts.map((p) => ({ ...p, status: 'paid' }))
+          : existing?.parts,
+    });
+    console.info('[cakto-webhook] purchase_approved', {
+      orderId,
+      parentOrder: parentOrder || null,
+      amountCents,
+      complete: isCompletePaid,
+    });
+    return {
+      event,
+      orderId,
+      accessAction: isCompletePaid ? 'grant_email_via_cakto' : 'pending',
+    };
+  }
+
+  // Parcelas 2+ do Parcelamento Inteligente (mantém registro sem duplicar liberação inicial)
+  if (event === 'smart_installment_paid' || event === 'smart_installment_refused') {
+    orderStates.set(orderId, {
+      orderId,
+      parentOrderId: parentOrder,
+      status: event === 'smart_installment_paid' ? 'paid' : 'refused',
+      lastEvent: event,
+      updatedAt: nowIso,
+      accessAction: 'pending',
+      refusalCategory,
+    });
+    console.info('[cakto-webhook] smart_installment installment event', {
+      event,
+      orderId,
+      parentOrder: parentOrder || null,
+      amountCents,
+    });
+    return { event, orderId };
+  }
+
+  // Reembolso e chargeback: marca revogação pendente no pedido e no pedido principal (sem dado de cartão)
+  if (
+    event === 'refund' ||
+    event === 'refund_requested' ||
+    event === 'chargeback' ||
+    event === 'dispute_defense_requested'
+  ) {
+    orderStates.set(orderId, {
+      orderId,
+      parentOrderId: parentOrder,
+      status: event,
+      lastEvent: event,
+      updatedAt: nowIso,
+      accessAction: 'revoke_pending',
+      allPartsPaid: false,
+    });
+    if (parentOrder) {
+      const parentState = orderStates.get(parentOrder);
+      if (parentState) {
+        orderStates.set(parentOrder, {
+          ...parentState,
+          status: event,
+          lastEvent: event,
+          updatedAt: nowIso,
+          accessAction: 'revoke_pending',
+          allPartsPaid: false,
+        });
+      }
+    }
+    console.warn('[cakto-webhook] access revocation flagged', {
+      event,
+      orderId,
+      parentOrder: parentOrder || null,
+    });
+    return { event, orderId, accessAction: 'revoke_pending' };
+  }
+
+  if (event === 'purchase_email_failed') {
+    orderStates.set(orderId, {
+      orderId,
+      parentOrderId: parentOrder,
+      status: 'email_failed',
+      lastEvent: event,
+      updatedAt: nowIso,
+      accessAction: 'email_failed_alert',
+    });
+    console.warn('[cakto-webhook] purchase_email_failed', { orderId });
+    return { event, orderId, accessAction: 'email_failed_alert' };
+  }
+
+  // pix_gerado / purchase_refused
+  orderStates.set(orderId, {
+    orderId,
+    parentOrderId: parentOrder,
+    status: event === 'purchase_refused' ? 'refused' : 'waiting_payment',
+    lastEvent: event,
+    updatedAt: nowIso,
+    accessAction: 'pending',
+    refusalCategory,
+    allPartsPaid: false,
+  });
+  return { event, orderId, refusalCategory: refusalCategory || null };
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
@@ -82,139 +294,20 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return sendJson(res, 200, { received: true, ignored: true, event });
   }
 
-  const data = (payload.data as Record<string, unknown>) || {};
-
-  // Ramo separado para checkout_abandonment (sem data.id, status, amount ou customer)
-  if (event === 'checkout_abandonment') {
-    const email = String(data.customerEmail ?? '').trim().toLowerCase();
-    const offer = (data.offer as Record<string, unknown>) || {};
-    const offerId = String(offer.id ?? '');
-    const createdAt = String(data.createdAt ?? '');
-    const dedupeKey = `checkout_abandonment:${email}:${offerId}:${createdAt}`;
-
-    if (processedWebhookKeys.has(dedupeKey)) {
-      return sendJson(res, 200, { received: true, duplicate: true, event });
-    }
-    processedWebhookKeys.add(dedupeKey);
-    // Não registra e-mail completo nem corpo cru em log
-    console.info('[cakto-webhook] checkout_abandonment recorded', { offerId, createdAt });
-    return sendJson(res, 200, { received: true, event });
-  }
-
-  const orderId = String(data.id ?? '');
-  if (!orderId) {
-    return sendJson(res, 200, { received: true, warning: 'missing_order_id', event });
-  }
-
-  const dedupeKey = `${event}:${orderId}`;
-  if (processedWebhookKeys.has(dedupeKey)) {
-    return sendJson(res, 200, { received: true, duplicate: true, event, orderId });
-  }
-  processedWebhookKeys.add(dedupeKey);
-
-  const amountCents = parseMoneyToCents(data.amount);
-  const nowIso = new Date().toISOString();
-
-  // Pix expirado: antes de qualquer ação de recuperação, confere se purchase_approved já chegou
-  if (event === 'pix_expirado') {
-    const current = orderStates.get(orderId);
-    if (current?.status === 'paid' || processedWebhookKeys.has(`purchase_approved:${orderId}`)) {
-      return sendJson(res, 200, {
-        received: true,
-        event,
-        orderId,
-        note: 'already_paid_skipped_recovery',
-      });
-    }
-
-    // Consulta rápida à API se configurado (com timeout curto para manter resposta < 8s)
-    const cfg = getCaktoServerConfig();
-    if (cfg.configured) {
-      try {
-        const token = await getCaktoAccessToken();
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 3000);
-        const check = await fetch(`${CAKTO_API_BASE}/orders/${encodeURIComponent(orderId)}/`, {
-          headers: { Authorization: `Bearer ${token}` },
-          signal: ctrl.signal,
-        });
-        clearTimeout(timer);
-        if (check.ok) {
-          const orderData = (await check.json()) as Record<string, unknown>;
-          if (orderData.status === 'paid' || orderData.status === 'approved') {
-            orderStates.set(orderId, {
-              orderId,
-              status: 'paid',
-              lastEvent: 'purchase_approved',
-              updatedAt: nowIso,
-              accessAction: 'grant_email_via_cakto',
-            });
-            return sendJson(res, 200, { received: true, event, orderId, reconciledStatus: 'paid' });
-          }
-        }
-      } catch {
-        // Não bloqueia o 200 OK dentro da janela de 8s
+  // Suporta Webhook V1 (data objeto) e Webhook V2 (data array de pedidos)
+  const rawData = payload.data;
+  if (Array.isArray(rawData)) {
+    const results: Array<Record<string, unknown>> = [];
+    for (const item of rawData) {
+      if (item && typeof item === 'object') {
+        results.push(await processSingleOrderEvent(event, item as Record<string, unknown>));
       }
     }
-
-    orderStates.set(orderId, {
-      orderId,
-      status: 'expired',
-      lastEvent: event,
-      updatedAt: nowIso,
-      accessAction: 'pending',
-    });
-    return sendJson(res, 200, { received: true, event, orderId });
+    return sendJson(res, 200, { received: true, event, count: results.length, results });
   }
 
-  if (event === 'purchase_approved') {
-    orderStates.set(orderId, {
-      orderId,
-      status: 'paid',
-      lastEvent: event,
-      updatedAt: nowIso,
-      accessAction: 'grant_email_via_cakto',
-    });
-    console.info('[cakto-webhook] purchase_approved', { orderId, amountCents });
-    return sendJson(res, 200, { received: true, event, orderId, accessAction: 'grant_email_via_cakto' });
-  }
-
-  if (
-    event === 'refund' ||
-    event === 'refund_requested' ||
-    event === 'chargeback' ||
-    event === 'dispute_defense_requested'
-  ) {
-    orderStates.set(orderId, {
-      orderId,
-      status: event,
-      lastEvent: event,
-      updatedAt: nowIso,
-      accessAction: 'revoke_pending',
-    });
-    console.warn('[cakto-webhook] access revocation flagged', { event, orderId });
-    return sendJson(res, 200, { received: true, event, orderId, accessAction: 'revoke_pending' });
-  }
-
-  if (event === 'purchase_email_failed') {
-    orderStates.set(orderId, {
-      orderId,
-      status: 'email_failed',
-      lastEvent: event,
-      updatedAt: nowIso,
-      accessAction: 'email_failed_alert',
-    });
-    console.warn('[cakto-webhook] purchase_email_failed', { orderId });
-    return sendJson(res, 200, { received: true, event, orderId });
-  }
-
-  // pix_gerado / purchase_refused
-  orderStates.set(orderId, {
-    orderId,
-    status: event === 'purchase_refused' ? 'refused' : 'waiting_payment',
-    lastEvent: event,
-    updatedAt: nowIso,
-    accessAction: 'pending',
-  });
-  return sendJson(res, 200, { received: true, event, orderId });
+  const singleData =
+    rawData && typeof rawData === 'object' ? (rawData as Record<string, unknown>) : {};
+  const result = await processSingleOrderEvent(event, singleData);
+  return sendJson(res, 200, { received: true, ...result });
 }

@@ -26,12 +26,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return sendJson(res, 400, { error: 'ID do pedido inválido.' });
   }
 
-  // Primeiro checa se o webhook já confirmou o pagamento nesta instância
+  // Primeiro checa se o webhook já confirmou o pagamento completo nesta instância
   const cached = orderStates.get(orderId);
-  if (cached && (cached.status === 'paid' || cached.status === 'approved')) {
+  if (cached && cached.allPartsPaid && (cached.status === 'paid' || cached.status === 'approved')) {
     return sendJson(res, 200, {
       orderId,
       status: 'paid',
+      allPartsPaid: true,
+      parts: cached.parts ?? null,
       source: 'webhook_cache',
     });
   }
@@ -43,16 +45,13 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   try {
     const accessToken = await getCaktoAccessToken();
-    const caktoResp = await fetch(
-      `${CAKTO_API_BASE}/orders/${encodeURIComponent(orderId)}/`,
-      {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-      }
-    );
+    const caktoResp = await fetch(`${CAKTO_API_BASE}/orders/${encodeURIComponent(orderId)}/`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+    });
 
     if (!caktoResp.ok) {
       const mapped = mapCaktoHttpError(caktoResp.status, caktoResp.headers.get('retry-after'));
@@ -62,11 +61,38 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const data = (await caktoResp.json()) as Record<string, unknown>;
     const status = String(data.status ?? 'waiting_payment');
     const amountCents = parseMoneyToCents(data.amount) ?? 4700;
+    const isPaid = status === 'paid' || status === 'approved';
+
+    // Se o pedido for multipayment, sincroniza estado das partes quando a venda completa é paga
+    let parts = cached?.parts ?? null;
+    if (isPaid && parts) {
+      parts = parts.map((p) => ({ ...p, status: 'paid' }));
+    }
+
+    if (isPaid) {
+      orderStates.set(orderId, {
+        orderId,
+        status: 'paid',
+        lastEvent: 'purchase_approved',
+        updatedAt: new Date().toISOString(),
+        accessAction: 'grant_email_via_cakto',
+        isMultipayment: cached?.isMultipayment,
+        allPartsPaid: true,
+        parts: parts ?? undefined,
+      });
+    }
 
     return sendJson(res, 200, {
       orderId,
       status,
       amountCents,
+      allPartsPaid: isPaid,
+      parts,
+      refusalCategory: cached?.refusalCategory ?? null,
+      smartInstallment:
+        data.smart_installment && typeof data.smart_installment === 'object'
+          ? data.smart_installment
+          : null,
       source: 'cakto_api',
     });
   } catch (err) {

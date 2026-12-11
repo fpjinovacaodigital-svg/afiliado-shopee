@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getCaktoServerConfig } from '../_lib/cakto.js';
+import { getCaktoServerConfig, getLiveOfferAndFeesSnapshot } from '../_lib/cakto.js';
 
-export default function handler(req: IncomingMessage, res: ServerResponse) {
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
   if (req.method !== 'GET') {
     res.statusCode = 405;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -11,6 +11,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 
   const cfg = getCaktoServerConfig();
   const ready = cfg.transparentEnabled && cfg.configured;
+  const snapshot = await getLiveOfferAndFeesSnapshot();
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -22,8 +23,19 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
       configured: cfg.configured,
       missingServerVars: cfg.missing,
       hasWebhookSecret: cfg.hasWebhookSecret,
-      priceBrl: 47,
+      priceBrl: snapshot.priceBrl,
+      priceCents: snapshot.priceCents,
       currency: 'BRL',
+      offerName: snapshot.offerName,
+      maxInstallments: snapshot.maxInstallments,
+      minPartCents: snapshot.minPartCents,
+      buyerServiceFeeCents: snapshot.buyerServiceFeeCents,
+      buyerServiceFeeLabel: snapshot.buyerServiceFeeLabel,
+      ratesAvailable: snapshot.ratesAvailable,
+      installmentOptions: snapshot.installmentOptions,
+      smartInstallment: snapshot.smartInstallment,
+      acceptedMethods: snapshot.acceptedMethods,
+      diagnostics: snapshot.diagnostics,
     })
   );
 }

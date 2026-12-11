@@ -144,7 +144,7 @@ function initHeroVsl(): void {
   });
 }
 
-// 3. CTAs de checkout profissional sob demanda (Pix e Cartão — sem Boleto, sem pesar no JS inicial)
+// 3. CTAs de checkout profissional sob demanda (Pix, Cartão, Dois Cartões, Cartão + Pix e Parcelamento Inteligente)
 function initCheckoutCtas(): void {
   document.querySelectorAll<HTMLAnchorElement>('[data-checkout-cta]').forEach((cta) => {
     cta.href = SITE_CONFIG.CHECKOUT_FALLBACK_URL;
