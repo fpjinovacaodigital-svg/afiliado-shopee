@@ -6,7 +6,7 @@ import {
   mapCaktoHttpError,
   orderStates,
   parseMoneyToCents,
-} from '../_lib/cakto';
+} from '../_lib/cakto.js';
 
 function sendJson(res: ServerResponse, status: number, payload: unknown) {
   res.statusCode = status;

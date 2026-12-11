@@ -9,7 +9,7 @@ import {
   parseMoneyToCents,
   sanitizeTrackingMetadata,
   validateCustomerInput,
-} from '../_lib/cakto';
+} from '../_lib/cakto.js';
 
 async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];

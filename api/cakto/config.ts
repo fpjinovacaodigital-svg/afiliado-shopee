@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getCaktoServerConfig } from '../_lib/cakto';
+import { getCaktoServerConfig } from '../_lib/cakto.js';
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {
   if (req.method !== 'GET') {

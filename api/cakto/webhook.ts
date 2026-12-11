@@ -7,7 +7,7 @@ import {
   parseMoneyToCents,
   processedWebhookKeys,
   verifyCaktoWebhookSignature,
-} from '../_lib/cakto';
+} from '../_lib/cakto.js';
 
 // Preserva corpo cru byte a byte na Vercel antes de qualquer parse JSON
 export const config = {
