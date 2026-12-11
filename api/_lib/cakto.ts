@@ -28,7 +28,7 @@ export function getCaktoServerConfig(): CaktoConfigStatus {
 }
 
 // Cache em memória do token OAuth2 (válido durante a vida da instância serverless)
-let cachedToken: { value: string; expiresAtMs: number } | null = null;
+let cachedToken: { value: string; expiresAtMs: number; scope: string } | null = null;
 
 export async function getCaktoAccessToken(): Promise<string> {
   const now = Date.now();
@@ -59,7 +59,11 @@ export async function getCaktoAccessToken(): Promise<string> {
     throw Object.assign(new Error('CAKTO_AUTH_FAILED'), { httpStatus: status });
   }
 
-  const data = (await resp.json()) as { access_token?: string; expires_in?: number | string };
+  const data = (await resp.json()) as {
+    access_token?: string;
+    expires_in?: number | string;
+    scope?: string;
+  };
   if (!data.access_token) {
     throw new Error('CAKTO_TOKEN_EMPTY');
   }
@@ -68,6 +72,7 @@ export async function getCaktoAccessToken(): Promise<string> {
   cachedToken = {
     value: data.access_token,
     expiresAtMs: now + expiresInSec * 1000,
+    scope: typeof data.scope === 'string' ? data.scope : '',
   };
   return cachedToken.value;
 }
@@ -283,6 +288,10 @@ export interface LiveOfferAndFeesSnapshot {
     additionalInterestLoaded: boolean;
     productLoaded: boolean;
     missingScopes: string[];
+    tokenHttpStatus?: number | null;
+    offerHttpStatus?: number | null;
+    feesHttpStatus?: number | null;
+    additionalInterestHttpStatus?: number | null;
   };
 }
 
@@ -623,6 +632,10 @@ export async function getLiveOfferAndFeesSnapshot(): Promise<LiveOfferAndFeesSna
         additionalInterestLoaded,
         productLoaded,
         missingScopes,
+        tokenHttpStatus: 200,
+        offerHttpStatus: offerResp?.status ?? null,
+        feesHttpStatus: feesResp?.status ?? null,
+        additionalInterestHttpStatus: addInterestResp?.status ?? null,
       },
     };
 
@@ -632,10 +645,21 @@ export async function getLiveOfferAndFeesSnapshot(): Promise<LiveOfferAndFeesSna
     };
     return snapshot;
   } catch (err) {
+    const httpStatus =
+      err && typeof err === 'object' && 'httpStatus' in err
+        ? Number((err as { httpStatus?: unknown }).httpStatus) || null
+        : null;
     console.warn('[cakto-snapshot] Failed to fetch live offer/fees', {
       code: err instanceof Error ? err.message : 'unknown',
+      httpStatus,
     });
-    return fallbackSnapshot;
+    return {
+      ...fallbackSnapshot,
+      diagnostics: {
+        ...fallbackSnapshot.diagnostics,
+        tokenHttpStatus: httpStatus,
+      },
+    };
   }
 }
 
