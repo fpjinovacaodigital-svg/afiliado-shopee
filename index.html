@@ -68,7 +68,18 @@ button,a{touch-action:manipulation}
 .top-arc-divider{position:absolute;top:0;left:0;width:100%;height:46px;overflow:hidden;pointer-events:none;z-index:2}
 .hero-container{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hero-logo{width:372px;height:auto;margin:0 auto}
+.brand-lockup{display:inline-flex;align-items:center;justify-content:center;gap:10px;line-height:1}
+.brand-bag-badge{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#ff6a00,#ee4d2d);color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(255,85,0,.35);flex-shrink:0}
+.brand-wordmark{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:900;font-size:28px;letter-spacing:.5px;color:#fff;text-transform:uppercase}
+.brand-wordmark strong{color:#ff5e00;font-weight:900}
+.brand-lockup-md .brand-bag-badge{width:34px;height:34px;border-radius:9px}
+.brand-lockup-md .brand-wordmark{font-size:22px}
+.brand-lockup-sm .brand-bag-badge{width:28px;height:28px;border-radius:8px}
+.brand-lockup-sm .brand-wordmark{font-size:17px}
 .hero-headline{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:800;font-size:27px;line-height:1.26;text-transform:uppercase;color:#fff;max-width:860px;margin-bottom:12px}
+.hero-promise-box{max-width:820px;margin:0 auto 18px;padding:12px 18px;border-radius:10px;background:rgba(255,85,0,.12);border:1px solid rgba(255,106,0,.38)}
+.hero-promise-main{font-family:'Montserrat',sans-serif;font-weight:800;font-size:16.5px;line-height:1.35;color:#ff934f;text-transform:uppercase;margin-bottom:5px}
+.hero-promise-disclaimer{font-size:12.5px;line-height:1.45;color:#e5e5e5}
 .video-frame{width:100%;max-width:974px;border:2.5px solid #ff5500;border-radius:6px;overflow:hidden;background:#000}
 .video-stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
 .video-poster{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -137,23 +148,28 @@ button,a{touch-action:manipulation}
 
     <div class="container hero-container">
       <div class="hero-logo-wrap">
-        <img src="/assets/logo.png" alt="Shopee Curso" class="brand-logo hero-logo" width="372" height="72" />
-        <span class="hero-brand-kicker">SHOPEE CURSO • EDUCAÇÃO INDEPENDENTE PARA AFILIADOS</span>
-      </div>
-
-      <div class="hero-proof-pill">
-        <span class="pill-stars">★</span>
-        <span><strong>Shopee Curso</strong> • Curso independente pelo celular, sem estoque e sem precisar aparecer</span>
+        <div class="brand-lockup brand-lockup-lg" aria-label="Shopee Curso">
+          <span class="brand-bag-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </span>
+          <span class="brand-wordmark">SHOPEE <strong>CURSO</strong></span>
+        </div>
+        <span class="hero-brand-kicker">EDUCAÇÃO INDEPENDENTE PARA AFILIADOS • PELO CELULAR E SEM ESTOQUE</span>
       </div>
 
       <h1 class="hero-headline">
-        SHOPEE CURSO: APRENDA A DIVULGAR COMO<br />
-        AFILIADO SHOPEE PELO CELULAR
+        TRANSFORME CLIQUES EM COMISSÕES, SUA ROTA<br />
+        DIRETA PARA O SUCESSO FINANCEIRO!
       </h1>
 
-      <p class="hero-subheadline">
-        Curso independente para afiliados Shopee. Aprenda passo a passo pelo celular, sem estoque e sem precisar aparecer, usando links de afiliado e divulgação orgânica.
-      </p>
+      <div class="hero-promise-box">
+        <p class="hero-promise-main">
+          SEJA UM AFILIADO DA SHOPEE E FAÇA RENDA EXTRA DE ATÉ R$15.000 POR MÊS
+        </p>
+        <p class="hero-promise-disclaimer">
+          Resultados passados ou estimados podem variar conforme dedicação, estratégia e regras da plataforma. Não há garantia de ganhos.
+        </p>
+      </div>
 
       <!-- Player de Vídeo VSL real (carregamento sob demanda para celular/4G) -->
       <div class="video-frame" id="vslFrame">
@@ -172,18 +188,23 @@ button,a{touch-action:manipulation}
           <!-- Overlay gráfico vetorial nítido sobre a foto realista da mulher -->
           <div class="poster-art-overlay" id="vslArtOverlay">
             <div class="poster-left-copy">
-              <img src="/assets/logo.png" alt="Shopee Curso" class="poster-mini-logo" width="270" height="53" />
+              <div class="brand-lockup brand-lockup-sm" aria-hidden="true">
+                <span class="brand-bag-badge">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </span>
+                <span class="brand-wordmark">SHOPEE <strong>CURSO</strong></span>
+              </div>
               <p class="poster-claim">
-                SHOPEE CURSO<br />
-                APRENDA COMO AFILIADO<br />
-                <span>PELO CELULAR E SEM ESTOQUE</span>
+                SEJA UM AFILIADO DA SHOPEE<br />
+                E FAÇA RENDA EXTRA DE ATÉ<br />
+                <span>R$15.000 POR MÊS!</span>
               </p>
-              <small class="poster-disclaimer">*Resultados mostrados variam e não são garantidos.</small>
+              <small class="poster-disclaimer">Resultados passados ou estimados podem variar conforme dedicação, estratégia e regras da plataforma. Não há garantia de ganhos.</small>
             </div>
 
             <div class="poster-notif-card" aria-hidden="true">
               <div class="pn-head">
-                <span class="pn-brand"><span class="pn-bag">S</span> <strong>SHOPEE</strong></span>
+                <span class="pn-brand"><span class="pn-bag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span> <strong>COMISSÃO</strong></span>
                 <span class="pn-time">há 14m</span>
               </div>
               <div class="pn-row">
@@ -246,29 +267,30 @@ button,a{touch-action:manipulation}
       </div>
 
       <div class="hero-cta-wrap">
-        <a href="#oferta" class="cta-btn cta-btn-lg">QUERO O SHOPEE CURSO POR R$ 47</a>
-        <p class="cta-micro-trust">🔒 Acesso por e-mail após aprovação • 🛡️ Garantia legal de 7 dias (CDC) • 📱 Aplicável pelo celular</p>
+        <a href="#oferta" class="cta-btn cta-btn-lg">TRANSFORME CLIQUES EM LUCRO</a>
+        <p class="cta-micro-trust">Investimento único: R$ 47,00 • Acesso por e-mail após aprovação • Garantia legal de 7 dias (CDC)</p>
         <p class="legal-inline-note">Página independente de educação para afiliados. Não somos a Shopee e este curso não é oficial nem endossado pela Shopee.</p>
       </div>
     </div>
   </header>
 
   <!-- =========================================================
-       SEÇÃO 2: POR QUE SER AFILIADO SHOPEE? (MANTIDA INTEGRALMENTE)
+       SEÇÃO 2: POR QUE SER AFILIADO SHOPEE?
        ========================================================= -->
   <section class="why-section" id="por-que">
     <div class="container why-grid">
       <div class="why-media">
-        <img src="/assets/por-que-foguete.jpg" width="390" height="504" alt="Ilustração de celular para divulgação como afiliado Shopee" class="why-img" loading="lazy" decoding="async" />
+        <img src="/assets/por-que-foguete.jpg" width="390" height="504" alt="Ilustração de foguete e celular representando oportunidades como afiliado" class="why-img" loading="lazy" decoding="async" />
       </div>
 
       <div class="why-content">
-        <h2 class="section-title-orange why-title">Por que começar como Afiliado Shopee?</h2>
+        <h2 class="section-title-orange why-title">Por que ser Afiliado Shopee?</h2>
         <p class="why-text">
-          O programa de afiliados permite divulgar produtos já disponíveis na plataforma sem precisar montar loja própria, comprar estoque ou cuidar de entregas. No <strong>Shopee Curso</strong>, você aprende do zero como criar sua conta de afiliado, organizar seus links e divulgar pelo celular com método prático. Os resultados variam conforme a dedicação e aplicação de cada aluno.
+          Transforme sua paixão em lucro! Seja um afiliado Shopee e descubra um universo de oportunidades para construir sua renda extra promovendo produtos incríveis pelo celular, sem estoque e sem precisar montar loja própria. No <strong>Shopee Curso</strong>, você aprende do zero como criar sua conta, gerar links rastreados e divulgar de forma estratégica. Sua jornada começa com um clique. Vamos lá!
         </p>
+        <p class="why-sub-note">Resultados passados ou estimados podem variar conforme dedicação, estratégia e regras da plataforma. Não há garantia de ganhos.</p>
         <div class="why-cta-wrap">
-          <a href="#oferta" class="cta-btn">GARANTIR ACESSO POR R$ 47</a>
+          <a href="#oferta" class="cta-btn">TRANSFORME CLIQUES EM LUCRO</a>
         </div>
       </div>
     </div>
@@ -344,7 +366,7 @@ button,a{touch-action:manipulation}
       </div>
 
       <div class="benefits-cta-wrap text-center">
-        <a href="#oferta" class="cta-btn">QUERO GARANTIR POR R$ 47</a>
+        <a href="#oferta" class="cta-btn">TRANSFORME CLIQUES EM LUCRO</a>
       </div>
     </div>
   </section>
@@ -407,7 +429,7 @@ button,a{touch-action:manipulation}
 
       <div class="curriculum-content">
         <span class="base-year-badge">CONTEÚDO BASE GRAVADO EM 2022 • 20 VIDEOAULAS</span>
-        <h2 class="section-title-orange curriculum-title">O QUE VOCÊ VAI APRENDER NO SHOPEE CURSO</h2>
+        <h2 class="section-title-orange curriculum-title">O QUE VOCÊ VAI APRENDER</h2>
         <p class="curriculum-year-note">
           Transparência: as 20 videoaulas abaixo formam o conteúdo base original gravado em 2022 (fundamentos de cadastro, geração de links e divulgação orgânica). Logo abaixo você confere a área preparada para a <strong>Atualização 2026</strong>.
         </p>
@@ -614,7 +636,7 @@ button,a{touch-action:manipulation}
       <div class="shopee-sim-box">
         <div class="sim-topbar">
           <div class="sim-brand">
-            <span class="sim-bag-icon">S</span>
+            <span class="sim-bag-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
             <div>
               <strong>SIMULADOR ILUSTRATIVO DE COMISSÕES</strong>
               <span>Faça uma estimativa educativa com base em cliques, conversão e comissão</span>
@@ -676,7 +698,7 @@ button,a{touch-action:manipulation}
               </div>
             </div>
 
-            <a href="#oferta" class="cta-btn sim-cta-btn">QUERO O SHOPEE CURSO POR R$ 47</a>
+            <a href="#oferta" class="cta-btn sim-cta-btn">TRANSFORME CLIQUES EM LUCRO</a>
             <p class="sim-disclaimer">*Simulação estritamente ilustrativa e estimada. Resultados mostrados são passados ou estimados e podem variar. Não há garantia de ganhos.</p>
           </div>
         </div>
@@ -1202,14 +1224,19 @@ button,a{touch-action:manipulation}
   </section>
 
   <!-- =========================================================
-       SEÇÃO 6: OFERTA ESPECIAL + CONTADOR (COM MULHER REALISTA NO FUNDO)
+       SEÇÃO 6: OFERTA ESPECIAL R$ 47 (COM MULHER REALISTA 45+ NO FUNDO)
        ========================================================= -->
   <section class="offer-section" id="oferta">
     <div class="container offer-container">
       <div class="offer-card">
-        <img src="/assets/logo.png" alt="Shopee Curso" class="brand-logo offer-logo" width="310" height="60" loading="lazy" decoding="async" />
+        <div class="brand-lockup brand-lockup-md" aria-label="Shopee Curso">
+          <span class="brand-bag-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </span>
+          <span class="brand-wordmark">SHOPEE <strong>CURSO</strong></span>
+        </div>
 
-        <h2 class="offer-heading">SHOPEE CURSO</h2>
+        <h2 class="offer-heading">OFERTA ESPECIAL</h2>
 
         <div class="offer-badge">
           ACESSO COMPLETO • BASE 2022 +<br />ESPAÇO ATUALIZAÇÃO 2026
@@ -1232,7 +1259,7 @@ button,a{touch-action:manipulation}
         </div>
 
         <p class="offer-installments-note">
-          Pagamento à vista via Pix ou Cartão. Condições de parcelamento exibidas diretamente na tela oficial da Cakto para a oferta de R$ 47.
+          Pague via Pix à vista, Cartão em até 11x, Dois cartões, Cartão + Pix ou Parcelamento Inteligente (quando elegível na oferta de R$ 47 pela Cakto).
         </p>
 
         <a
@@ -1243,12 +1270,12 @@ button,a{touch-action:manipulation}
           id="openCheckoutBtn"
           data-checkout-cta="offer"
         >
-          GARANTIR ACESSO POR R$ 47
+          TRANSFORME CLIQUES EM LUCRO
         </a>
 
-        <p class="offer-safe-note">🔒 Pagamento processado com segurança pela Cakto • Acesso enviado no e-mail da compra</p>
+        <p class="offer-safe-note">Pagamento processado com segurança pela Cakto • Acesso enviado no e-mail da compra</p>
         <p class="offer-legal-disclaimer">
-          Página independente de educação para afiliados. Não somos a Shopee e este curso não é oficial nem endossado pela Shopee. Resultados mostrados são passados, estimados quando for o caso, e podem variar.
+          Página independente de educação para afiliados. Não somos a Shopee e este curso não é oficial nem endossado pela Shopee. Resultados passados ou estimados podem variar conforme dedicação, estratégia e regras da plataforma. Não há garantia de ganhos.
         </p>
       </div>
     </div>
@@ -1382,7 +1409,12 @@ button,a{touch-action:manipulation}
     </div>
 
     <div class="container footer-container">
-      <img src="/assets/logo.png" alt="Shopee Curso" class="brand-logo footer-logo" width="310" height="60" loading="lazy" decoding="async" />
+      <div class="brand-lockup brand-lockup-md" aria-label="Shopee Curso">
+        <span class="brand-bag-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        </span>
+        <span class="brand-wordmark">SHOPEE <strong>CURSO</strong></span>
+      </div>
 
       <nav class="footer-links" aria-label="Links institucionais">
         <a href="/termos.html">Termos de Uso</a>
