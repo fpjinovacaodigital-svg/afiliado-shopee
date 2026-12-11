@@ -31,7 +31,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; media-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://pay.cakto.com.br;"
+          "value": "default-src 'self'; script-src 'self' https://connect.facebook.net https://cakto-sdk.pages.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com; media-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://api.cakto.com.br https://cakto-sdk.pages.dev; frame-src 'self' https://*.cakto.com.br https://cakto-sdk.pages.dev; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://pay.cakto.com.br;"
         }
       ]
     },

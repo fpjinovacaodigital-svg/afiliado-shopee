@@ -2117,3 +2117,158 @@ button, a, input[type='range'], .dash-card, .fat-card {
     border-radius: 14px;
   }
 }
+
+/* Checkout Transparente — Pix QR Code, Standby, Cartão SDK e Tela Aprovada */
+.pro-ck-standby {
+  margin: 12px 20px 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(255, 130, 58, 0.14);
+  border: 1px solid rgba(255, 130, 58, 0.45);
+  color: #FFE4D1;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.pro-ck-standby[hidden],
+.pro-ck-card-box[hidden],
+.pro-ck-pix-view[hidden],
+.pro-ck-approved-view[hidden] {
+  display: none;
+}
+
+.pro-ck-card-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 95, 0, 0.3);
+}
+
+.pro-ck-card-sec-note {
+  font-size: 11px;
+  color: #C8E6C9;
+  line-height: 1.4;
+}
+
+.pro-ck-pix-view,
+.pro-ck-approved-view {
+  padding: 22px 20px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pro-ck-pix-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 152, 0, 0.16);
+  border: 1px solid rgba(255, 152, 0, 0.45);
+  color: #FFD180;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pro-ck-spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 209, 128, 0.35);
+  border-top-color: #FFD180;
+  animation: ckSpin 0.8s linear infinite;
+}
+
+@keyframes ckSpin {
+  to { transform: rotate(360deg); }
+}
+
+.pro-ck-qr-wrap {
+  background: #FFFFFF;
+  padding: 12px;
+  border-radius: 12px;
+  display: inline-flex;
+}
+
+.pro-ck-pix-exp {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FF823A;
+}
+
+.pro-ck-copy-box {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pro-ck-copy-box label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #E2E2E2;
+}
+
+.pro-ck-copy-box textarea {
+  width: 100%;
+  resize: none;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 95, 0, 0.4);
+  background: #080300;
+  color: #F5F5F5;
+  font-size: 11.5px;
+  font-family: monospace;
+}
+
+.pro-ck-copy-btn {
+  min-height: 46px;
+  border: none;
+  border-radius: 999px;
+  background: #FF5500;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pro-ck-pix-hint {
+  font-size: 12px;
+  color: #CCCCCC;
+  line-height: 1.45;
+}
+
+.pro-ck-approved-check {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #16A34A;
+  color: #FFFFFF;
+  font-size: 30px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pro-ck-approved-view h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.pro-ck-approved-view p {
+  font-size: 13.5px;
+  color: #DCDCDC;
+  line-height: 1.55;
+}
