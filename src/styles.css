@@ -1685,3 +1685,240 @@ button { font-family: inherit; cursor: pointer; }
   .footer-logo { width: 250px; }
   .social-proof-toast { left: 10px; right: 10px; max-width: none; bottom: 10px; }
 }
+
+/* =========================================================
+   SHOPEE CURSO — NOVOS BLOCOS (ATUALIZAÇÃO 2026, AVISOS E MOBILE)
+   ========================================================= */
+html, body {
+  overflow-x: clip;
+}
+
+.hero-brand-kicker {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #FFB085;
+  text-transform: uppercase;
+}
+
+.poster-disclaimer {
+  display: block;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.cta-btn {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cta-btn-lg {
+  min-height: 54px;
+  padding: 15px 34px;
+  font-size: 14.5px;
+}
+
+.legal-inline-note {
+  margin-top: 10px;
+  max-width: 660px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #D4D4D4;
+}
+
+.base-year-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 85, 0, 0.18);
+  border: 1px solid rgba(255, 110, 40, 0.6);
+  color: #FFA26B;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.curriculum-year-note {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #E2E2E2;
+  margin-bottom: 16px;
+}
+
+.curriculum-year-note strong {
+  color: #FF823A;
+}
+
+/* Seção Atualização 2026 */
+.update2026-section {
+  background: linear-gradient(180deg, #090300 0%, #120500 50%, #050200 100%);
+  border-top: 1px solid rgba(255, 85, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 85, 0, 0.25);
+  padding: 74px 0;
+}
+
+.update2026-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.u26-card {
+  background: #130701;
+  border: 1px solid rgba(255, 95, 0, 0.35);
+  border-radius: 12px;
+  padding: 18px 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.u26-status {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #FFA26B;
+  background: rgba(255, 85, 0, 0.14);
+  border: 1px solid rgba(255, 85, 0, 0.35);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.u26-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.u26-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #DCDCDC;
+}
+
+/* Oferta R$ 47 limpa e sem escassez falsa */
+.offer-checklist {
+  list-style: none;
+  text-align: left;
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 85, 0, 0.08);
+  border: 1px solid rgba(255, 85, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #F2F2F2;
+}
+
+.offer-price-box {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.offer-price-cents {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #FF823A;
+}
+
+.offer-installments-note {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #DCDCDC;
+  margin: 10px 0 18px;
+}
+
+.offer-cta-btn {
+  width: 100%;
+  min-height: 54px;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.offer-legal-disclaimer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #CFCFCF;
+}
+
+.footer-independence-box {
+  max-width: 820px;
+  margin: 16px auto 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(255, 85, 0, 0.1);
+  border: 1px solid rgba(255, 85, 0, 0.35);
+  color: #F2F2F2;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.footer-links {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+}
+
+.footer-links a {
+  padding: 6px 4px;
+  color: #FFA26B;
+}
+
+.lightbox-disclaimer {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #C8C8C8;
+}
+
+/* Melhoria de toque e contraste no celular */
+.carousel-arrow {
+  width: 44px;
+  height: 44px;
+}
+
+.faq-question {
+  min-height: 48px;
+  color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+  .update2026-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-btn,
+  .cta-btn-lg,
+  .offer-cta-btn {
+    width: 100%;
+    max-width: 100%;
+    padding: 15px 18px;
+    font-size: 13.5px;
+  }
+  .offer-card {
+    width: 100%;
+    max-width: 100%;
+  }
+  .why-img,
+  .curriculum-img {
+    width: 100%;
+    max-width: 340px;
+  }
+}

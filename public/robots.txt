@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado.html
+
+Sitemap: https://afiliado-shopee-fawn.vercel.app/sitemap.xml
