@@ -144,19 +144,25 @@ function initHeroVsl(): void {
   });
 }
 
-// 3. CTAs de checkout com resposta imediata ao toque (INP otimizado)
+// 3. CTAs de checkout profissional sob demanda (Pix e Cartão — sem Boleto, sem pesar no JS inicial)
 function initCheckoutCtas(): void {
   document.querySelectorAll<HTMLAnchorElement>('[data-checkout-cta]').forEach((cta) => {
     cta.href = SITE_CONFIG.CHECKOUT_FALLBACK_URL;
-    cta.target = '_blank';
-    cta.rel = 'noopener noreferrer';
-    cta.addEventListener(
-      'click',
-      () => {
-        trackInitiateCheckout();
-      },
-      { passive: true }
-    );
+    cta.addEventListener('click', (e) => {
+      e.preventDefault();
+      import('./checkoutModal')
+        .then((mod) =>
+          mod.openProfessionalCheckout({
+            fallbackUrl: SITE_CONFIG.CHECKOUT_FALLBACK_URL,
+            priceBrl: SITE_CONFIG.PRICE_BRL,
+            courseName: SITE_CONFIG.COURSE_NAME,
+          })
+        )
+        .catch(() => {
+          trackInitiateCheckout();
+          window.open(SITE_CONFIG.CHECKOUT_FALLBACK_URL, '_blank', 'noopener,noreferrer');
+        });
+    });
   });
 }
 

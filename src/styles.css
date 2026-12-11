@@ -1824,3 +1824,296 @@ button, a, input[type='range'], .dash-card, .fat-card {
     animation: none !important;
   }
 }
+
+/* =========================================================
+   CHECKOUT PROFISSIONAL (SOMENTE PIX E CARTÃO — SEM BOLETO)
+   ========================================================= */
+.pro-ck-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pro-ck-overlay[hidden] {
+  display: none;
+}
+
+.pro-ck-sheet {
+  width: 100%;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #120701;
+  border: 1.5px solid #FF5500;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 85, 0, 0.25);
+  color: #FFFFFF;
+}
+
+.pro-ck-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(90deg, #1E0B02 0%, #2A1003 100%);
+  border-bottom: 1px solid rgba(255, 95, 0, 0.3);
+}
+
+.pro-ck-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.pro-ck-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.pro-ck-brand h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.pro-ck-brand p {
+  font-size: 11.5px;
+  color: #D4D4D4;
+}
+
+.pro-ck-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pro-ck-close:hover {
+  background: rgba(255, 85, 0, 0.25);
+  border-color: #FF5500;
+}
+
+.pro-ck-price-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: rgba(255, 85, 0, 0.12);
+  border-bottom: 1px solid rgba(255, 85, 0, 0.22);
+}
+
+.pro-ck-price-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #FFA26B;
+}
+
+.pro-ck-price-val {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.pro-ck-sec-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7EE787;
+  background: rgba(30, 142, 62, 0.16);
+  border: 1px solid rgba(126, 231, 135, 0.35);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.pro-ck-form {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.pro-ck-step-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #FF823A;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+.pro-ck-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pro-ck-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #E2E2E2;
+  margin-bottom: 4px;
+}
+
+.pro-ck-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 110, 40, 0.38);
+  background: #080300;
+  color: #FFFFFF;
+  font-size: 14px;
+}
+
+.pro-ck-field input:focus {
+  outline: none;
+  border-color: #FF6300;
+  box-shadow: 0 0 0 2px rgba(255, 99, 0, 0.25);
+}
+
+.pro-ck-methods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pro-ck-tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: #1A0B02;
+  color: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.pro-ck-tab.active {
+  border-color: #FF5500;
+  background: rgba(255, 85, 0, 0.16);
+  box-shadow: 0 0 0 1px rgba(255, 85, 0, 0.35);
+}
+
+.pro-ck-tab-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.pro-ck-tab strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.pro-ck-tab small {
+  display: block;
+  font-size: 10.5px;
+  color: #D4D4D4;
+}
+
+.pro-ck-method-note {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.48;
+  color: #E2E2E2;
+}
+
+.pro-ck-error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #FECACA;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pro-ck-submit {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16A34A 0%, #22C55E 100%);
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.pro-ck-submit:hover {
+  filter: brightness(1.06);
+}
+
+.pro-ck-submit:active {
+  transform: scale(0.98);
+}
+
+.pro-ck-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.pro-ck-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 11px;
+  color: #D4D4D4;
+}
+
+.pro-ck-legal {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #A8A8A8;
+  text-align: center;
+  margin-top: 2px;
+}
+
+@media (max-width: 540px) {
+  .pro-ck-row-2,
+  .pro-ck-methods {
+    grid-template-columns: 1fr;
+  }
+  .pro-ck-sheet {
+    border-radius: 14px;
+  }
+}
