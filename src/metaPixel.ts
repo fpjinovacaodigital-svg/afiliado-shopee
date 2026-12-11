@@ -16,14 +16,13 @@ const COURSE_NAME = 'Shopee Curso';
 
 function getConfiguredPixelId(): string {
   const raw = (import.meta.env.VITE_META_PIXEL_ID || '').trim();
-  // Só ativa se for um ID numérico válido confirmado via variável de ambiente
   return /^\d{8,20}$/.test(raw) ? raw : '';
 }
 
 let initialized = false;
 let viewContentSent = false;
 
-export function initMetaPixel(): boolean {
+export function initMetaPixelDeferred(): boolean {
   const pixelId = getConfiguredPixelId();
   if (!pixelId) return false;
   if (initialized) return true;
@@ -31,11 +30,8 @@ export function initMetaPixel(): boolean {
 
   if (!window.fbq) {
     const n: NonNullable<Window['fbq']> = function (...args: unknown[]) {
-      if (n.callMethod) {
-        n.callMethod(...args);
-      } else {
-        n.queue?.push(args);
-      }
+      if (n.callMethod) n.callMethod(...args);
+      else n.queue?.push(args);
     };
     n.push = n;
     n.loaded = true;
@@ -46,6 +42,7 @@ export function initMetaPixel(): boolean {
 
     const script = document.createElement('script');
     script.async = true;
+    script.defer = true;
     script.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.appendChild(script);
   }
@@ -56,7 +53,7 @@ export function initMetaPixel(): boolean {
 }
 
 export function trackViewContent(): void {
-  if (!initialized || viewContentSent || !window.fbq) return;
+  if (!initMetaPixelDeferred() || viewContentSent || !window.fbq) return;
   viewContentSent = true;
   window.fbq('track', 'ViewContent', {
     content_name: COURSE_NAME,
@@ -67,7 +64,7 @@ export function trackViewContent(): void {
 }
 
 export function trackInitiateCheckout(): void {
-  if (!initialized || !window.fbq) return;
+  if (!initMetaPixelDeferred() || !window.fbq) return;
   window.fbq('track', 'InitiateCheckout', {
     content_name: COURSE_NAME,
     content_type: 'product',
@@ -78,7 +75,7 @@ export function trackInitiateCheckout(): void {
 }
 
 export function trackAddPaymentInfo(paymentMethod: 'pix' | 'credit_card'): void {
-  if (!initialized || !window.fbq) return;
+  if (!initMetaPixelDeferred() || !window.fbq) return;
   window.fbq('track', 'AddPaymentInfo', {
     content_name: COURSE_NAME,
     payment_method: paymentMethod,
@@ -87,12 +84,8 @@ export function trackAddPaymentInfo(paymentMethod: 'pix' | 'credit_card'): void 
   });
 }
 
-/**
- * Dispara Purchase SOMENTE após confirmação de pagamento aprovado com ID único da venda,
- * com deduplicação por eventID e proteção via sessionStorage para nunca duplicar.
- */
 export function trackApprovedPurchase(orderId: string): void {
-  if (!initialized || !window.fbq) return;
+  if (!initMetaPixelDeferred() || !window.fbq) return;
   const cleanId = orderId.trim();
   if (!cleanId) return;
 
@@ -101,7 +94,7 @@ export function trackApprovedPurchase(orderId: string): void {
     if (window.sessionStorage.getItem(dedupeKey) === '1') return;
     window.sessionStorage.setItem(dedupeKey, '1');
   } catch {
-    // Fallback silencioso se sessionStorage estiver bloqueado
+    // ignore storage restriction
   }
 
   window.fbq(
