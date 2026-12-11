@@ -138,7 +138,7 @@ button { font-family: inherit; cursor: pointer; }
 .hero-section {
   position: relative;
   background-color: #060100;
-  background-image: url('/assets/section-bg.jpg');
+  background-image: url('/assets/section-bg-v2.jpg');
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -541,7 +541,7 @@ button { font-family: inherit; cursor: pointer; }
 .curriculum-section {
   position: relative;
   background-color: #060100;
-  background-image: url('/assets/section-bg.jpg');
+  background-image: url('/assets/section-bg-v2.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1379,7 +1379,7 @@ button { font-family: inherit; cursor: pointer; }
 .offer-section {
   position: relative;
   background-color: #000000;
-  background-image: url('/assets/oferta-bg.jpg');
+  background-image: url('/assets/oferta-bg-v2.jpg');
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
@@ -1468,7 +1468,7 @@ button { font-family: inherit; cursor: pointer; }
 .site-footer {
   position: relative;
   background-color: #050100;
-  background-image: url('/assets/section-bg.jpg');
+  background-image: url('/assets/section-bg-v2.jpg');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -1815,7 +1815,7 @@ button, a, input[type='range'], .dash-card, .fat-card {
   .hero-section,
   .curriculum-section,
   .site-footer {
-    background-image: url('/assets/section-bg-mobile.jpg');
+    background-image: url('/assets/section-bg-mobile-v2.jpg');
   }
 }
 

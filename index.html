@@ -51,7 +51,7 @@
     <link
       rel="preload"
       as="image"
-      imagesrcset="/assets/video-poster-mobile.jpg 720w, /assets/video-poster.jpg 1280w"
+      imagesrcset="/assets/video-poster-mobile-v2.jpg 720w, /assets/video-poster-v2.jpg 1280w"
       imagesizes="(max-width: 680px) 100vw, 974px"
       fetchpriority="high"
     />
@@ -63,7 +63,7 @@ body{background:#000;color:#fff;font-family:'Poppins',-apple-system,BlinkMacSyst
 img{max-width:100%;height:auto;display:block}
 button,a{touch-action:manipulation}
 .container{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
-.hero-section{position:relative;width:100%;min-height:820px;background:#080200 url('/assets/section-bg.jpg') center top/cover no-repeat;padding:64px 0 60px;overflow:hidden}
+.hero-section{position:relative;width:100%;min-height:820px;background:#080200 url('/assets/section-bg-v2.jpg') center top/cover no-repeat;padding:64px 0 60px;overflow:hidden}
 .hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,85,0,.08) 0%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.84) 100%);pointer-events:none;z-index:1}
 .top-arc-divider{position:absolute;top:0;left:0;width:100%;height:46px;overflow:hidden;pointer-events:none;z-index:2}
 .hero-container{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -85,7 +85,7 @@ button,a{touch-action:manipulation}
 .video-poster{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center top}
 .cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:#ff5500;color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13.5px;text-transform:uppercase;text-decoration:none;padding:15px 34px;border-radius:999px;border:none;cursor:pointer}
 .cta-btn:active{transform:scale(.98)}
-@media(max-width:680px){.hero-section{min-height:auto;padding:54px 0 48px;background-image:url('/assets/section-bg-mobile.jpg')}.hero-logo{width:250px}.hero-headline{font-size:18px}}</style>
+@media(max-width:680px){.hero-section{min-height:auto;padding:54px 0 48px;background-image:url('/assets/section-bg-mobile-v2.jpg')}.hero-logo{width:250px}.hero-headline{font-size:18px}}</style>
 
     <!-- Fontes otimizadas (somente pesos essenciais, Latin, swap, não bloqueante) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -178,12 +178,12 @@ button,a{touch-action:manipulation}
             id="vslVideo"
             class="vsl-video"
             data-src="/assets/video-vsl.mp4" width="1280" height="720"
-            poster="/assets/video-poster.jpg"
+            poster="/assets/video-poster-v2.jpg"
             preload="none"
             playsinline
           ></video>
 
-          <img src="/assets/video-poster.jpg" srcset="/assets/video-poster-mobile.jpg 720w, /assets/video-poster.jpg 1280w" sizes="(max-width: 680px) 100vw, 974px" alt="Apresentação Shopee Curso" class="video-poster" id="vslPoster" width="1280" height="720" fetchpriority="high" decoding="async" />
+          <img src="/assets/video-poster-v2.jpg" srcset="/assets/video-poster-mobile-v2.jpg 720w, /assets/video-poster-v2.jpg 1280w" sizes="(max-width: 680px) 100vw, 974px" alt="Apresentação Shopee Curso" class="video-poster" id="vslPoster" width="1280" height="720" fetchpriority="high" decoding="async" />
 
           <!-- Overlay gráfico vetorial nítido sobre a foto realista da mulher -->
           <div class="poster-art-overlay" id="vslArtOverlay">
