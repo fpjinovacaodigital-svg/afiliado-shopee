@@ -2,8 +2,3 @@ node_modules
 dist
 .DS_Store
 *.local
-
-# Variáveis de ambiente locais (mantém apenas .env.example)
-.env
-.env.*
-!.env.example
