@@ -138,7 +138,7 @@ button { font-family: inherit; cursor: pointer; }
 .hero-section {
   position: relative;
   background-color: #060100;
-  background-image: url('/assets/section-bg.jpg');
+  background-image: url('/assets/section-bg-v3.jpg');
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -261,7 +261,7 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: linear-gradient(90deg, rgba(10, 3, 0, 0.78) 0%, rgba(10, 3, 0, 0.35) 48%, rgba(10, 3, 0, 0.05) 100%);
+  background: linear-gradient(90deg, rgba(10, 3, 0, 0.72) 0%, rgba(10, 3, 0, 0.24) 44%, rgba(10, 3, 0, 0) 78%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -542,7 +542,7 @@ button { font-family: inherit; cursor: pointer; }
 .curriculum-section {
   position: relative;
   background-color: #060100;
-  background-image: url('/assets/section-bg.jpg');
+  background-image: url('/assets/section-bg-v3.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1380,7 +1380,7 @@ button { font-family: inherit; cursor: pointer; }
 .offer-section {
   position: relative;
   background-color: #000000;
-  background-image: url('/assets/oferta-bg.jpg');
+  background-image: url('/assets/oferta-bg-v3.jpg');
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
@@ -1469,7 +1469,7 @@ button { font-family: inherit; cursor: pointer; }
 .site-footer {
   position: relative;
   background-color: #050100;
-  background-image: url('/assets/section-bg.jpg');
+  background-image: url('/assets/section-bg-v3.jpg');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -1816,7 +1816,7 @@ button, a, input[type='range'], .dash-card, .fat-card {
   .hero-section,
   .curriculum-section,
   .site-footer {
-    background-image: url('/assets/section-bg.jpg');
+    background-image: url('/assets/section-bg-v3.jpg');
   }
 }
 
