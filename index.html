@@ -3,16 +3,861 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Afiliado Shopee – Transforme Cliques em Comissões</title>
+    <title>Shopee Curso</title>
+    <meta name="description" content="Curso independente para afiliados Shopee. Aprenda pelo celular, sem estoque e sem precisar aparecer." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#EE4D2D" />
+    <meta name="application-name" content="Shopee Curso" />
+    <meta name="apple-mobile-web-app-title" content="Shopee Curso" />
+    <link rel="canonical" href="https://afiliado-shopee-fawn.vercel.app/" />
+
+    <!-- Favicons & App Icons (Shopee Curso) -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph & Twitter Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Shopee Curso" />
+    <meta property="og:title" content="Shopee Curso" />
+    <meta property="og:description" content="Curso independente para afiliados Shopee. Aprenda pelo celular, sem estoque e sem precisar aparecer." />
+    <meta property="og:url" content="https://afiliado-shopee-fawn.vercel.app/" />
+    <meta property="og:image" content="https://afiliado-shopee-fawn.vercel.app/og-share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shopee Curso" />
+    <meta name="twitter:description" content="Curso independente para afiliados Shopee. Aprenda pelo celular, sem estoque e sem precisar aparecer." />
+    <meta name="twitter:image" content="https://afiliado-shopee-fawn.vercel.app/og-share.jpg" />
+
+    <link rel="preload" as="image" href="/assets/video-poster.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Poppins:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link id="gfonts" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;600;700&display=swap" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;600;700&display=swap" />
+    </noscript>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "Shopee Curso",
+        "description": "Curso independente em videoaulas para afiliados Shopee pelo celular e sem estoque.",
+        "inLanguage": "pt-BR",
+        "provider": {
+          "@type": "Organization",
+          "name": "Shopee Curso (FPJ Inovação Digital)",
+          "url": "https://afiliado-shopee-fawn.vercel.app/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "47.00",
+          "priceCurrency": "BRL",
+          "availability": "https://schema.org/InStock",
+          "url": "https://afiliado-shopee-fawn.vercel.app/#oferta"
+        }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+<!-- =========================================================
+       SEÇÃO 1: HERO (COM GANCHO + MECANISMO ÚNICO + MULHER REALISTA)
+       ========================================================= -->
+  <header class="hero-section" id="inicio">
+    <div class="top-arc-divider" aria-hidden="true">
+      <svg viewBox="0 0 1920 60" preserveAspectRatio="none">
+        <path d="M180,0 Q960,82 1740,0 Z" fill="url(#heroArcGrad)" />
+        <defs>
+          <linearGradient id="heroArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8C2600" />
+            <stop offset="25%" stop-color="#FF4D00" />
+            <stop offset="50%" stop-color="#FF5E00" />
+            <stop offset="75%" stop-color="#FF4D00" />
+            <stop offset="100%" stop-color="#8C2600" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-logo-wrap">
+        <img src="/assets/logo.png" alt="Afiliado Shopee" class="brand-logo hero-logo" />
+      </div>
+
+<h1 class="hero-headline">
+        TRANSFORME CLIQUES EM COMISSÕES, SUA ROTA<br />
+        DIRETA PARA O SUCESSO FINANCEIRO!
+      </h1>
+
+<!-- Player de Vídeo VSL real (MP4 enviado + capa da mulher realista) -->
+      <div class="video-frame" id="vslFrame">
+        <div class="video-stage" id="vslStage">
+          <video
+            id="vslVideo"
+            class="vsl-video"
+            data-src="/assets/video-vsl.mp4" width="1280" height="720" poster="/assets/video-poster.jpg"
+            preload="none"
+            playsinline
+          ></video>
+
+          <img src="/assets/video-poster.jpg" alt="Apresentação oficial Afiliado Shopee" class="video-poster" id="vslPoster" width="1280" height="720" fetchpriority="high" decoding="async" />
+
+          <!-- Overlay gráfico vetorial nítido sobre a foto realista da mulher -->
+          <div class="poster-art-overlay" id="vslArtOverlay">
+            <div class="poster-left-copy">
+              <img src="/assets/logo.png" alt="Afiliado Shopee" class="poster-mini-logo" />
+              <p class="poster-claim">
+                SEJA UM AFILIADO DA SHOPEE<br />
+                E FAÇA RENDA EXTRA DE ATÉ<br />
+                <span>R$15.000 POR MÊS!</span>
+              </p>
+            </div>
+
+            <div class="poster-notif-card" aria-hidden="true">
+              <div class="pn-head">
+                <span class="pn-brand"><span class="pn-bag">S</span> <strong>SHOPEE</strong></span>
+                <span class="pn-time">há 14m</span>
+              </div>
+              <div class="pn-row">
+                <strong>Venda realizada</strong>
+                <span>Sua comissão: R$ 103,17</span>
+              </div>
+              <div class="pn-row">
+                <strong>Venda realizada</strong>
+                <span>Sua comissão: R$ 103,17</span>
+              </div>
+              <div class="pn-row">
+                <strong>Venda realizada</strong>
+                <span>Sua comissão: R$ 103,17</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botão central azul de Play -->
+          <button type="button" class="video-big-play" id="vslBigPlay" aria-label="Reproduzir vídeo">
+            <span class="play-blue-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Barra de Controles inferior idêntica ao player original -->
+        <div class="video-controls" id="vslControls">
+          <div class="video-progress-wrap" id="vslProgressWrap" role="slider" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="249" aria-valuenow="0">
+            <div class="video-progress-track">
+              <div class="video-progress-buffer"></div>
+              <div class="video-progress-fill" id="vslProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="video-controls-row">
+            <div class="video-controls-left">
+              <button type="button" class="vc-btn" id="vcPlayBtn" aria-label="Reproduzir ou pausar">
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
+              <button type="button" class="vc-btn" id="vcMuteBtn" aria-label="Silenciar ou ativar som">
+                <svg class="icon-vol" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                <svg class="icon-muted" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+              </button>
+              <span class="vc-time" id="vcTime">00:00 / 04:09</span>
+            </div>
+            <div class="video-controls-right">
+              <button type="button" class="vc-btn" id="vcPipBtn" aria-label="Picture in Picture">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg>
+              </button>
+              <button type="button" class="vc-btn" id="vcSettingsBtn" aria-label="Configurações">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+              </button>
+              <button type="button" class="vc-btn" id="vcFullscreenBtn" aria-label="Tela cheia">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta-wrap">
+        <a href="#oferta" class="cta-btn">TRANSFORME CLIQUES EM LUCRO</a>
+</div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+
+       SEÇÃO 2: POR QUE SER AFILIADO SHOPEE? (MANTIDA INTEGRALMENTE)
+       ========================================================= -->
+  <section class="why-section" id="por-que">
+    <div class="container why-grid">
+      <div class="why-media">
+        <img src="/assets/por-que-foguete.png" alt="Celular com vendas Shopee e foguete decolando" class="why-img" />
+      </div>
+
+      <div class="why-content">
+        <h2 class="section-title-orange why-title">Por que ser Afiliado Shopee?</h2>
+        <p class="why-text">
+          Transforme sua paixão em lucro! Seja um afiliado Shopee e descubra um universo de oportunidades para ganhar dinheiro enquanto promove produtos incríveis. Torne-se parte da comunidade Shopee e conquiste sua independência financeira agora. Não perca mais tempo, junte-se a nós e comece a ganhar comissões atrativas enquanto desfruta das vantagens de ser afiliado Shopee. A jornada para o sucesso financeiro começa com um clique. Vamos lá!
+        </p>
+        <div class="why-cta-wrap">
+          <a href="#oferta" class="cta-btn">TRANSFORME CLIQUES EM LUCRO</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+
+       SEÇÃO 3: BENEFÍCIOS DE SER UM AFILIADO SHOPEE (MANTIDA)
+       ========================================================= -->
+  <section class="benefits-section" id="beneficios">
+    <div class="container">
+      <h2 class="section-title-orange text-center benefits-title">Benefícios de ser um Afiliado Shopee:</h2>
+
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 576 512" fill="currentColor"><path d="M512 64H64C28.7 64 0 92.7 0 128V384c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64zm0 112c-26.5 0-48-21.5-48-48h48v48zM64 128h48c0 26.5-21.5 48-48 48V128zm0 256V336c26.5 0 48 21.5 48 48H64zm448 0H464c0-26.5 21.5-48 48-48v48zM288 352c-53 0-96-43-96-96s43-96 96-96 96 43 96 96-43 96-96 96zm0-144c-26.5 0-48 21.5-48 48s21.5 48 48 48 48-21.5 48-48-21.5-48-48-48z"/></svg>
+          </div>
+          <div class="benefit-body">
+            <h3>Comissões Atrativas</h3>
+            <p>Ganhe comissões generosas por cada venda realizada através do seu link de afiliado, aumentando suas receitas de forma constante.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 576 512" fill="currentColor"><path d="M208 80c0-26.5 21.5-48 48-48h64c26.5 0 48 21.5 48 48v64c0 26.5-21.5 48-48 48h-8v40H464c30.9 0 56 25.1 56 56v32h8c26.5 0 48 21.5 48 48v64c0 26.5-21.5 48-48 48H464c-26.5 0-48-21.5-48-48V368c0-26.5 21.5-48 48-48h8V288c0-4.4-3.6-8-8-8H312v40h8c26.5 0 48 21.5 48 48v64c0 26.5-21.5 48-48 48H256c-26.5 0-48-21.5-48-48V368c0-26.5 21.5-48 48-48h8V280H112c-4.4 0-8 3.6-8 8v32h8c26.5 0 48 21.5 48 48v64c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V368c0-26.5 21.5-48 48-48h8V288c0-30.9 25.1-56 56-56H264V192h-8c-26.5 0-48-21.5-48-48V80z"/></svg>
+          </div>
+          <div class="benefit-body">
+            <h3>Variedade de Produtos</h3>
+            <p>Promova uma ampla gama de produtos, garantindo que haja algo para todos os gostos e interesses da sua audiência.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 512 512" fill="currentColor"><path d="M116.7 33.8c4.5-6.1 11.7-9.8 19.3-9.8H376c7.6 0 14.8 3.6 19.3 9.8l112 152c6.8 9.2 6.1 21.9-1.5 30.4l-232 256c-4.5 5-11 7.9-17.8 7.9s-13.2-2.9-17.8-7.9l-232-256c-7.7-8.5-8.3-21.2-1.5-30.4l112-152zm38.5 39.8c-3.3 2.5-4.2 7-2.1 10.5l57.4 95.6L63.3 192c-4.1 .3-7.3 3.8-7.3 8s3.2 7.6 7.3 8l192 16c.4 0 .9 0 1.3 0l192-16c4.1-.3 7.3-3.8 7.3-8s-3.2-7.6-7.3-8L301.5 179.8l57.4-95.6c2.1-3.5 1.2-8.1-2.1-10.5s-7.9-2-10.7 1L256 172.2 165.9 74.6c-2.8-3-7.4-3.4-10.7-1z"/></svg>
+          </div>
+          <div class="benefit-body">
+            <h3>Marca Reconhecida</h3>
+            <p>Associe-se a uma das maiores e mais reconhecidas plataformas de compras online, construindo confiança instantânea.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 512 512" fill="currentColor"><path d="M116.7 33.8c4.5-6.1 11.7-9.8 19.3-9.8H376c7.6 0 14.8 3.6 19.3 9.8l112 152c6.8 9.2 6.1 21.9-1.5 30.4l-232 256c-4.5 5-11 7.9-17.8 7.9s-13.2-2.9-17.8-7.9l-232-256c-7.7-8.5-8.3-21.2-1.5-30.4l112-152zm38.5 39.8c-3.3 2.5-4.2 7-2.1 10.5l57.4 95.6L63.3 192c-4.1 .3-7.3 3.8-7.3 8s3.2 7.6 7.3 8l192 16c.4 0 .9 0 1.3 0l192-16c4.1-.3 7.3-3.8 7.3-8s-3.2-7.6-7.3-8L301.5 179.8l57.4-95.6c2.1-3.5 1.2-8.1-2.1-10.5s-7.9-2-10.7 1L256 172.2 165.9 74.6c-2.8-3-7.4-3.4-10.7-1z"/></svg>
+          </div>
+          <div class="benefit-body">
+            <h3>Programas e Promoções</h3>
+            <p>Participe de programas especiais e promoções sazonais, aumentando suas chances de gerar vendas e comissões extras.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 576 512" fill="currentColor"><path d="M64 32C28.7 32 0 60.7 0 96v32H576V96c0-35.3-28.7-64-64-64H64zM576 224H0V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V224zM112 352h64c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm112 16c0-8.8 7.2-16 16-16H368c8.8 0 16 7.2 16 16s-7.2 16-16 16H240c-8.8 0-16-7.2-16-16z"/></svg>
+          </div>
+          <div class="benefit-body">
+            <h3>Pagamentos Pontuais</h3>
+            <p>Receba seus ganhos de forma rápida e eficiente, garantindo uma gestão financeira tranquila e previsível.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 512 512" fill="currentColor"><path d="M4.1 38.2C1.4 34.2 0 29.4 0 24.6C0 11 11 0 24.6 0H133.9c11.2 0 21.7 5.9 27.4 15.5l68.5 114.1c-48.2 6.1-91.3 28.6-123.4 61.9L4.1 38.2zm503.7 0L405.6 191.5c-32.1-33.3-75.2-55.8-123.4-61.9L350.7 15.5C356.5 5.9 366.9 0 378.1 0H487.4C501 0 512 11 512 24.6c0 4.8-1.4 9.6-4.1 13.6zM80 336a176 176 0 1 1 352 0A176 176 0 1 1 80 336zm184.4-94.9c-3.4-7-13.3-7-16.8 0l-22.4 45.4c-1.4 2.8-4 4.7-7 5.1L168 298.9c-7.7 1.1-10.7 10.5-5.2 16l36.3 35.4c2.2 2.2 3.2 5.2 2.7 8.3l-8.6 49.9c-1.3 7.6 6.7 13.5 13.6 9.9l44.8-23.6c2.7-1.4 6-1.4 8.7 0l44.8 23.6c6.9 3.6 14.9-2.2 13.6-9.9l-8.6-49.9c-.5-3 .5-6.1 2.7-8.3l36.3-35.4c5.6-5.4 2.5-14.8-5.2-16l-50.1-7.3c-3-.4-5.7-2.4-7-5.1l-22.4-45.4z"/></svg>
+          </div>
+          <div class="benefit-body">
+            <h3>Programa de Recompensas</h3>
+            <p>Participe de programas de recompensas que reconhecem e incentivam os afiliados mais bem-sucedidos.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="benefits-cta-wrap text-center">
+        <a href="#oferta" class="cta-btn">TRANSFORME CLIQUES EM LUCRO</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+
+       SEÇÃO 4: O QUE VOCÊ VAI APRENDER (MANTIDA INTEGRALMENTE)
+       ========================================================= -->
+  <section class="curriculum-section" id="conteudo">
+    <div class="container curriculum-grid">
+      <div class="curriculum-media">
+        <img src="/assets/aprender-mulher.png" alt="Aluna comemorando comissões da Shopee no celular" class="curriculum-img" />
+      </div>
+
+      <div class="curriculum-content">
+        <h2 class="section-title-orange curriculum-title">O QUE VOCÊ VAI APRENDER</h2>
+
+        <ul class="lessons-list">
+          <li><span class="check-icon"></span>Aula 1 - O que é o programa de afiliado da Shopee</li>
+          <li><span class="check-icon"></span>Aula 2 - O que você vai aprender</li>
+          <li><span class="check-icon"></span>Aula 3 - Como se cadastrar no Programa de Afiliado</li>
+          <li><span class="check-icon"></span>Aula 4 - Encontrando o seu link de afiliado pelo computador</li>
+          <li><span class="check-icon"></span>Aula 5 - Conhecendo o painel de afiliado pelo computador</li>
+          <li><span class="check-icon"></span>Aula 6 - Como encontrar seu link de afiliado pelo aplicativo</li>
+          <li><span class="check-icon"></span>Aula 7 - Como criar uma coleção de produtos pelo aplicativo</li>
+          <li><span class="check-icon"></span>Aula 8 - Como funcionam as comissões</li>
+          <li><span class="check-icon"></span>Aula 9 - Como Vender Mais com Link de 7 dias</li>
+          <li><span class="check-icon"></span>Aula 10 - Como funcionam os pagamentos</li>
+          <li><span class="check-icon"></span>Aula 10 - Como funcionam os pagamentos</li>
+          <li><span class="check-icon"></span>Aula 12 - Regras do Programa de Afiliado da Shopee</li>
+          <li><span class="check-icon"></span>Aula 13 - Estratégia de Venda no Facebook</li>
+          <li><span class="check-icon"></span>Aula 14 - Como encontrar grupos no Facebook</li>
+          <li><span class="check-icon"></span>Aula 15 - Como encontrar produtos bons com o Chatgpts</li>
+          <li><span class="check-icon"></span>Aula 16 - Como salvar as imagens e editar os vídeos</li>
+          <li><span class="check-icon"></span>Aula 17 - Como fazer as postagens nos grupos de Facebook</li>
+          <li><span class="check-icon"></span>Aula 18 - Como melhorar o engajamento do seu post</li>
+          <li><span class="check-icon"></span>Aula 19 – Informações importantes</li>
+          <li><span class="check-icon"></span>Aula 20 - Como fazer anúncios no Marketplace do Facebook</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+
+       SEÇÃO 5: DEPOIMENTOS DE CLIENTES (APENAS FORMATO WHATSAPP HD COM FOTOS REAIS)
+       ========================================================= -->
+  <section class="testimonials-section" id="depoimentos">
+    <div class="container">
+      <h2 class="testimonials-title">
+        CONFIRA OS DEPOIMENTOS <span class="text-orange">DE NOSSOS CLIENTES</span>
+      </h2>
+      <p class="testimonials-subtitle">
+        Confira alguns depoimentos reais de clientes que transformaram sua renda com o Afiliado Shopee!
+      </p>
+
+      <!-- CARROSSEL DE 9 PRINTS WHATSAPP EM ALTA DEFINIÇÃO (MESMO FORMATO ORIGINAL + FOTOS REAIS) -->
+      <div class="carousel-wrapper" id="testimonialCarousel">
+        <button type="button" class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="Depoimento anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carouselTrack">
+
+            <!-- SLIDE 1: RAFAELA ARAÚJO (FORMATO iOS CLARO - REF #4) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-ios">
+                <div class="wa-ios-status">
+                  <span>••• Claro BR 4G</span>
+                  <strong>09:56</strong>
+                  <span>78% <span class="wa-ios-batt"><i style="width:78%"></i></span></span>
+                </div>
+                <div class="wa-ios-header">
+                  <span class="wa-ios-back">‹ 6</span>
+                  <img src="/assets/avatar-1.jpg" alt="Rafaela Araújo" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info">
+                    <strong>Rafaela Araújo</strong>
+                    <small>online</small>
+                  </div>
+                  <div class="wa-ios-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="22 8 16 12 22 16 22 8"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                  </div>
+                </div>
+                <div class="wa-body wa-bg-light">
+                  <div class="wa-date-pill">Hoje</div>
+                  <div class="wa-msg wa-msg-in">Bom dia!! <span class="wa-ts">08:42</span></div>
+                  <div class="wa-msg wa-msg-in">Olha, já tinha comprado 2 cursos de outros caras que só enrolavam e não ensinavam nada na prática <span class="wa-ts">08:42</span></div>
+                  <div class="wa-msg wa-msg-in">O seu curso deveria valer uns 5 mil reais pelo que entrega, fiz minha primeira venda em menos de 24h!! 🥰 <span class="wa-ts">08:43</span></div>
+                  <div class="wa-msg wa-msg-out">Bom dia Rafaela!! Que notícia boa 😍 <span class="wa-ts">09:54 <b class="wa-blue-chk">✓✓</b></span></div>
+                  <div class="wa-msg wa-msg-out">Obrigada pelo carinho, bora pra cima! 🚀 <span class="wa-ts">09:55 <b class="wa-blue-chk">✓✓</b></span></div>
+                  <div class="wa-unread-bar">1 MENSAGEM NÃO LIDA</div>
+                  <div class="wa-msg wa-msg-in">Vc merece demais, vou indicar pra todo mundo ❤️ <span class="wa-ts">09:56</span></div>
+                </div>
+                <div class="wa-ios-input">
+                  <span class="wa-ios-plus">+</span>
+                  <div class="wa-ios-field"><span></span></div>
+                  <span class="wa-ios-cam">📷</span>
+                  <span class="wa-ios-mic">🎤</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 2: JULIANA MENDES (FORMATO ANDROID TOPO VERDE - REF #1) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-android">
+                <div class="wa-and-status">
+                  <span>4G ▲</span>
+                  <span>92% 🔋 13:49</span>
+                </div>
+                <div class="wa-and-header">
+                  <span class="wa-and-back">←</span>
+                  <img src="/assets/avatar-2.jpg" alt="Juliana Mendes" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info wa-hdr-white">
+                    <strong>Juliana Mendes</strong>
+                    <small>online</small>
+                  </div>
+                  <div class="wa-and-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1l-2.2 2.2z"/></svg>
+                    <span>⋮</span>
+                  </div>
+                </div>
+                <div class="wa-body wa-bg-light">
+                  <div class="wa-date-pill wa-pill-and">ONTEM</div>
+                  <div class="wa-msg wa-msg-out">Oi Juliana! Como estão as vendas por aí? <span class="wa-ts">10:08 <b class="wa-blue-chk">✓✓</b></span></div>
+                  <div class="wa-date-pill wa-pill-and">HOJE</div>
+                  <div class="wa-msg wa-msg-in">Oi!! Tô grávida de 7 meses e achei que não ia dar conta de nada. Já tinha gasto dinheiro com outro curso que só prometia e não ensinava nada. Saí da zona de conforto, apliquei 20 min por dia e hoje faço mais do que no meu antigo emprego, com tempo pros meus filhos em casa 🤰🧡 Não foi fácil no começo, mas valeu CADA segundo! <span class="wa-ts">13:39</span></div>
+                  <div class="wa-msg wa-msg-out">Que emoção ler isso Juliana! Muita saúde pro bebê e bora crescer ainda mais! <span class="wa-ts">13:45 <b class="wa-blue-chk">✓✓</b></span></div>
+                </div>
+                <div class="wa-and-input">
+                  <div class="wa-and-field">
+                    <span>☺</span>
+                    <span class="wa-and-ph">Digite aqui...</span>
+                    <span>📎 📷</span>
+                  </div>
+                  <div class="wa-and-mic">🎤</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 3: CAMILA TEIXEIRA (FORMATO MODO ESCURO - REF #3) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-dark">
+                <div class="wa-dark-status">
+                  <span>21:18</span>
+                  <span>4G 🔋 74%</span>
+                </div>
+                <div class="wa-dark-header">
+                  <span class="wa-and-back">←</span>
+                  <img src="/assets/avatar-3.jpg" alt="Camila Teixeira" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info wa-hdr-white">
+                    <strong>Camila Teixeira</strong>
+                    <small>online</small>
+                  </div>
+                  <div class="wa-and-icons" aria-hidden="true"><span>⋮</span></div>
+                </div>
+                <div class="wa-body wa-bg-dark">
+                  <div class="wa-msg wa-msg-dk-in">Oi, passando pra te agradecer demais!! <span class="wa-ts">21:14</span></div>
+                  <div class="wa-msg wa-msg-dk-in">Eu trabalho durante a semana toda no CLT e faço um extra de noite com suas aulas da Shopee <span class="wa-ts">21:14</span></div>
+                  <div class="wa-msg wa-msg-dk-in">Graças a você hoje eu consigo comprar minhas coisas sem aperto e ainda sobra dinheiro no fim do mês!! 🥹 <span class="wa-ts">21:15</span></div>
+                  <div class="wa-msg wa-msg-dk-out">
+                    <div class="wa-quote"><strong>Camila Teixeira</strong><span>Graças a você hoje eu consigo comprar minhas coisas...</span></div>
+                    Que felicidade Camila!! E mês que vem já tá quase saindo do CLT né? 🔥 <span class="wa-ts">21:16 <b class="wa-blue-chk">✓✓</b></span>
+                  </div>
+                  <div class="wa-msg wa-msg-dk-in">Sim!! Já bati R$ 4.620 mês passado, não é fácil mas vale muito a pena <span class="wa-ts">21:17</span></div>
+                  <div class="wa-msg wa-msg-dk-in">Esse curso deveria valer uns 5 mil fácil pelo tanto que vc entrega 👏 <span class="wa-ts">21:17</span></div>
+                </div>
+                <div class="wa-dark-input">
+                  <div class="wa-dk-field"><span>☺</span><span>Mensagem</span><span>📎 📷</span></div>
+                  <div class="wa-and-mic">🎤</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 4: PATRÍCIA OLIVEIRA (FORMATO iOS CLARO - REF #2) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-ios">
+                <div class="wa-ios-status">
+                  <span>••• Claro BR 4G</span>
+                  <strong>19:59</strong>
+                  <span>42% <span class="wa-ios-batt"><i style="width:42%"></i></span></span>
+                </div>
+                <div class="wa-ios-header">
+                  <span class="wa-ios-back">‹</span>
+                  <img src="/assets/avatar-4.jpg" alt="Patrícia Oliveira" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info">
+                    <strong>Patrícia Oliveira</strong>
+                    <small>visto por último hoje às 19:45</small>
+                  </div>
+                  <div class="wa-ios-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="22 8 16 12 22 16 22 8"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                  </div>
+                </div>
+                <div class="wa-body wa-bg-light">
+                  <div class="wa-msg wa-msg-out">Amei saber que vc foi viajar com a família!! 🏖️ <span class="wa-ts">18:56 <b class="wa-blue-chk">✓✓</b></span></div>
+                  <div class="wa-msg wa-msg-in">😍😍😍 <span class="wa-ts">19:08</span></div>
+                  <div class="wa-msg wa-msg-in">Tô mandando msg direto da praia!! Antes eu vivia contando moeda e comprei curso de concorrente que só enrolava 😤 <span class="wa-ts">19:09</span></div>
+                  <div class="wa-unread-bar">1 MENSAGEM NÃO LIDA</div>
+                  <div class="wa-date-pill">Hoje</div>
+                  <div class="wa-msg wa-msg-in">Amei o treinamento! Meu faturamento passou de R$ 6.900 com o link de 7 dias e consigo viajar sem pedir folga pra chefe. Pelo que entrega deveria valer uns 5 mil! Super recomendo! <span class="wa-ts">19:13</span></div>
+                </div>
+                <div class="wa-ios-input">
+                  <span class="wa-ios-plus">+</span>
+                  <div class="wa-ios-field"><span></span></div>
+                  <span class="wa-ios-cam">📷</span>
+                  <span class="wa-ios-mic">🎤</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 5: BRUNA FINANÇAS (FORMATO ANDROID CLÁSSICO - REF #6) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-android">
+                <div class="wa-and-status">
+                  <span>4G ▲</span>
+                  <span>84% 🔋 17:37</span>
+                </div>
+                <div class="wa-and-header">
+                  <span class="wa-and-back">←</span>
+                  <img src="/assets/avatar-5.jpg" alt="Bruna Finanças" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info wa-hdr-white">
+                    <strong>Bruna Finanças</strong>
+                    <small>online</small>
+                  </div>
+                  <div class="wa-and-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1l-2.2 2.2z"/></svg>
+                    <span>📎</span>
+                    <span>⋮</span>
+                  </div>
+                </div>
+                <div class="wa-body wa-bg-light">
+                  <div class="wa-msg wa-msg-in">Obrigada de verdade <span class="wa-ts">09:34</span></div>
+                  <div class="wa-msg wa-msg-in">Adorei o curso, mil vezes melhor que outros caros que comprei por aí <span class="wa-ts">09:34</span></div>
+                  <div class="wa-msg wa-msg-in">Deveria valer uns 5 mil fácil, vou indicar!! <span class="wa-ts">09:34</span></div>
+                  <div class="wa-msg wa-msg-out">Posso usar esse seu depoimento no meu site? <span class="wa-ts">09:34 <b class="wa-blue-chk">✓✓</b></span></div>
+                  <div class="wa-msg wa-msg-in">Claro! Pode sim <span class="wa-ts">09:34</span></div>
+                  <div class="wa-msg wa-msg-out">OBRIGADA BRUNA! 😊 <span class="wa-ts">09:34 <b class="wa-blue-chk">✓✓</b></span></div>
+                  <div class="wa-msg wa-msg-in">Eu que agradeço, vc foi muito atenciosa e paciente ❤️ <span class="wa-ts">09:35</span></div>
+                </div>
+                <div class="wa-and-input">
+                  <div class="wa-and-field">
+                    <span>☺</span>
+                    <span class="wa-and-ph">Digite aqui...</span>
+                    <span>📎 📷</span>
+                  </div>
+                  <div class="wa-and-mic">🎤</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 6: LUANA DIAS (FORMATO iOS MENSAGEM LONGA - REF #5) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-ios">
+                <div class="wa-ios-status">
+                  <span>••• Claro BR 4G</span>
+                  <strong>20:50</strong>
+                  <span>36% <span class="wa-ios-batt"><i style="width:36%"></i></span></span>
+                </div>
+                <div class="wa-ios-header">
+                  <span class="wa-ios-back">‹ 1</span>
+                  <img src="/assets/avatar-6.jpg" alt="Luana Dias" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info">
+                    <strong>Luana Dias</strong>
+                    <small>online</small>
+                  </div>
+                  <div class="wa-ios-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="22 8 16 12 22 16 22 8"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                  </div>
+                </div>
+                <div class="wa-body wa-bg-light">
+                  <div class="wa-msg wa-msg-in wa-msg-long">
+                    Não tenho nem o que dizer, o curso já abriu novas portas pra mim sem nem precisar largar meu emprego ainda rs. Trabalho durante a semana e tiro um tempinho de noite e nos finais de semana pra postar os links da Shopee. Graças a você hoje consigo comprar minhas coisas sem depender de ninguém e ainda sobra dinheiro! Já tinha feito curso de concorrente que só enrolava, mas aqui cada minutinho aplicado valeu a pena porque os frutos já estão sendo colhidos! Fica aqui minha gratidão por tudo!!!! ❤️
+                    <span class="wa-ts">20:49</span>
+                  </div>
+                </div>
+                <div class="wa-ios-input">
+                  <span class="wa-ios-plus">+</span>
+                  <div class="wa-ios-field"><span></span></div>
+                  <span class="wa-ios-cam">📷</span>
+                  <span class="wa-ios-mic">🎤</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 7: RODRIGO FARIAS (FORMATO ANDROID TOPO VERDE - REF #1) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-android">
+                <div class="wa-and-status">
+                  <span>4G ▲</span>
+                  <span>61% 🔋 15:32</span>
+                </div>
+                <div class="wa-and-header">
+                  <span class="wa-and-back">←</span>
+                  <img src="/assets/avatar-7.jpg" alt="Rodrigo Farias" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info wa-hdr-white">
+                    <strong>Rodrigo Farias</strong>
+                    <small>online</small>
+                  </div>
+                  <div class="wa-and-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1l-2.2 2.2z"/></svg>
+                    <span>⋮</span>
+                  </div>
+                </div>
+                <div class="wa-body wa-bg-light">
+                  <div class="wa-date-pill wa-pill-and">HOJE</div>
+                  <div class="wa-msg wa-msg-in">Opaaaa! Notícia boa demais <span class="wa-ts">15:30</span></div>
+                  <div class="wa-msg wa-msg-in">Trabalho durante a semana toda fora e faço esse extra na Shopee à noite <span class="wa-ts">15:30</span></div>
+                  <div class="wa-msg wa-msg-in">Fiz 3 vendas só hoje!! Graças a vc tô comprando minhas coisas e ainda tá sobrando dinheiro no mês 🚀 <span class="wa-ts">15:31</span></div>
+                  <div class="wa-msg wa-msg-out">Caraca Rodrigo! Que resultado top!! Bora pra cima! 🔥 <span class="wa-ts">15:32 <b class="wa-blue-chk">✓✓</b></span></div>
+                </div>
+                <div class="wa-and-input">
+                  <div class="wa-and-field">
+                    <span>☺</span>
+                    <span class="wa-and-ph">Digite aqui...</span>
+                    <span>📎 📷</span>
+                  </div>
+                  <div class="wa-and-mic">🎤</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 8: FERNANDA COSTA (FORMATO MODO ESCURO - REF #3) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-dark">
+                <div class="wa-dark-status">
+                  <span>17:08</span>
+                  <span>4G 🔋 56%</span>
+                </div>
+                <div class="wa-dark-header">
+                  <span class="wa-and-back">←</span>
+                  <img src="/assets/avatar-8.jpg" alt="Fernanda Costa" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info wa-hdr-white">
+                    <strong>Fernanda Costa</strong>
+                    <small>online</small>
+                  </div>
+                  <div class="wa-and-icons" aria-hidden="true"><span>⋮</span></div>
+                </div>
+                <div class="wa-body wa-bg-dark">
+                  <div class="wa-msg wa-msg-dk-in">Sendo bem sincera, nos 3 primeiros dias quase desisti pq achei que não era pra mim <span class="wa-ts">17:05</span></div>
+                  <div class="wa-msg wa-msg-dk-in">Já tinha tomado prejuízo em curso de concorrente que só vendia ilusão <span class="wa-ts">17:05</span></div>
+                  <div class="wa-msg wa-msg-dk-in">Mas saí da zona de conforto, segui da aula 13 até a 20 e deu R$ 2.108 de lucro na quinzena! Não é fácil no início, mas ganho bem melhor que antes!! <span class="wa-ts">17:06</span></div>
+                  <div class="wa-msg wa-msg-dk-out">
+                    <div class="wa-quote"><strong>Fernanda Costa</strong><span>deu R$ 2.108 de lucro na quinzena!</span></div>
+                    É isso Fernanda!! Consistência vence tudo, parabéns por não desistir 🙌🧡 <span class="wa-ts">17:07 <b class="wa-blue-chk">✓✓</b></span>
+                  </div>
+                  <div class="wa-msg wa-msg-dk-in">Seu curso deveria valer 5 mil fácil pelo que entrega 😍 <span class="wa-ts">17:08</span></div>
+                </div>
+                <div class="wa-dark-input">
+                  <div class="wa-dk-field"><span>☺</span><span>Mensagem</span><span>📎 📷</span></div>
+                  <div class="wa-and-mic">🎤</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 9: LARISSA ALMEIDA (FORMATO iOS CLARO - REF #4) -->
+            <div class="carousel-slide">
+              <div class="wa-phone wa-ios">
+                <div class="wa-ios-status">
+                  <span>••• Vivo 4G</span>
+                  <strong>20:25</strong>
+                  <span>89% <span class="wa-ios-batt"><i style="width:89%"></i></span></span>
+                </div>
+                <div class="wa-ios-header">
+                  <span class="wa-ios-back">‹ 4</span>
+                  <img src="/assets/avatar-9.jpg" alt="Larissa Almeida" class="wa-hdr-avatar" />
+                  <div class="wa-hdr-info">
+                    <strong>Larissa Almeida</strong>
+                    <small>online</small>
+                  </div>
+                  <div class="wa-ios-icons" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="22 8 16 12 22 16 22 8"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                  </div>
+                </div>
+                <div class="wa-body wa-bg-light">
+                  <div class="wa-date-pill">Hoje</div>
+                  <div class="wa-msg wa-msg-in">Oi!! Passando pra contar novidade 😍 <span class="wa-ts">20:21</span></div>
+                  <div class="wa-msg wa-msg-in">Eu e meu marido trabalhamos durante a semana e fazemos um extra de noite depois que nossa filha dorme <span class="wa-ts">20:22</span></div>
+                  <div class="wa-msg wa-msg-in">Passamos de 410 pedidos na Shopee! Graças a vc estamos comprando nossas coisas e ainda sobra dinheiro todo mês ❤️ <span class="wa-ts">20:22</span></div>
+                  <div class="wa-msg wa-msg-out">Que dupla sensacional Larissa!! <span class="wa-ts">20:24 <b class="wa-blue-chk">✓✓</b></span></div>
+                  <div class="wa-msg wa-msg-out">Rumo aos próximos mil pedidos! 🚀🔥 <span class="wa-ts">20:24 <b class="wa-blue-chk">✓✓</b></span></div>
+                </div>
+                <div class="wa-ios-input">
+                  <span class="wa-ios-plus">+</span>
+                  <div class="wa-ios-field"><span></span></div>
+                  <span class="wa-ios-cam">📷</span>
+                  <span class="wa-ios-mic">🎤</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button type="button" class="carousel-arrow carousel-next" id="carouselNext" aria-label="Próximo depoimento">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Navegação de depoimentos">
+        <button type="button" class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+        <button type="button" class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
+        <button type="button" class="carousel-dot" data-index="2" aria-label="Slide 3"></button>
+        <button type="button" class="carousel-dot" data-index="3" aria-label="Slide 4"></button>
+        <button type="button" class="carousel-dot" data-index="4" aria-label="Slide 5"></button>
+        <button type="button" class="carousel-dot" data-index="5" aria-label="Slide 6"></button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =========================================================
+       SEÇÃO 6: OFERTA ESPECIAL + CONTADOR (COM MULHER REALISTA NO FUNDO + R$ 47)
+       ========================================================= -->
+  <section class="offer-section" id="oferta">
+    <div class="container offer-container">
+      <div class="offer-card">
+        <img src="/assets/logo.png" alt="Shopee Curso" class="brand-logo offer-logo" loading="lazy" decoding="async" />
+
+        <h2 class="offer-heading">OFERTA ESPECIAL</h2>
+
+        <div class="offer-badge">
+          PROMOÇÃO ENCERRA EM<br />POUCOS MINUTOS
+        </div>
+
+        <div class="countdown-grid" aria-label="Tempo restante da oferta">
+          <div class="countdown-box">
+            <span class="countdown-value" id="cdMinutes">59</span>
+            <span class="countdown-label">Minutos</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-value" id="cdSeconds">33</span>
+            <span class="countdown-label">Segundos</span>
+          </div>
+        </div>
+
+        <p class="offer-old-price">
+          POR APENAS
+        </p>
+
+        <div class="offer-price-box">
+          <span class="offer-price-value">R$47,00</span>
+        </div>
+
+        <a
+          href="https://pay.cakto.com.br/3e427ix_1370075"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-btn offer-cta-btn"
+          id="openCheckoutBtn"
+          data-checkout-cta="offer"
+        >
+          TRANSFORME CLIQUES EM LUCRO
+        </a>
+
+        <p class="offer-safe-note">🔒 Pagamento processado com segurança pela Cakto • Pix ou Cartão • Acesso no e-mail da compra</p>
+      </div>
+    </div>
+  </section>
+
+       SEÇÃO 7: GARANTIA 7 DIAS + DÚVIDAS FREQUENTES (EXPANDIDO COM OBJEÇÕES DO PDF)
+       ========================================================= -->
+  <section class="guarantee-faq-section" id="garantia">
+    <div class="container">
+      <div class="guarantee-row">
+        <div class="guarantee-badge-wrap">
+          <img src="/assets/garantia-7-dias.png" alt="Garantia Condicional 7 Dias" class="guarantee-img" />
+        </div>
+        <div class="guarantee-text-wrap">
+          <p>
+            O código de defesa consumidor (Art. 49) garante 7 dias para solicitar reembolso em caso de insatisfação com o produto . E se por QUALQUER RAZÃO você entender que este treinamento não é para você, basta me avisar e que te devolvo cada centavo que você investiu, sem qualquer questionamento.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-block" id="faq">
+        <h2 class="faq-title">DÚVIDAS FREQUENTES</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span class="faq-caret" aria-hidden="true">▸</span>
+              <span>O que é isso tudo?</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                É um treinamento passo a passo com 20 vídeo-aulas práticas (mais 3 bônus exclusivos) que ensina do zero como se cadastrar no Programa de Afiliados da Shopee, escolher os produtos com maior potencial de venda com ChatGPT e gerar comissões diárias usando grupos do Facebook e Marketplace.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span class="faq-caret" aria-hidden="true">▸</span>
+              <span>Como eu vou receber o Produto?</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Assim que sua inscrição for confirmada, você recebe imediatamente um e-mail com login e senha da área de membros exclusiva. No PIX ou cartão de crédito a liberação acontece em poucos minutos.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span class="faq-caret" aria-hidden="true">▸</span>
+              <span>Em quanto tempo vou ter resultados com o que vou aprender nesse programa?</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Vamos ser sinceros: não existe fórmula mágica, os resultados dependem de você assistir e aplicar com consistência. Seguindo o Plano de 5 Dias, muitos alunos já registram suas primeiras vendas e comissões logo nos primeiros dias de aplicação.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span class="faq-caret" aria-hidden="true">▸</span>
+              <span>Existe alguma garantia que o programa funciona?</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Sim! Você tem garantia incondicional de 7 dias protegida pelo Art. 49 do Código de Defesa do Consumidor. Você entra, assiste às aulas e testa o método. Se achar que não é para você, devolvemos 100% do valor pago sem burocracia.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SEÇÃO 8: RODAPÉ
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-arc-divider" aria-hidden="true">
+      <svg viewBox="0 0 1920 62" preserveAspectRatio="none">
+        <path d="M160,0 Q960,84 1760,0 Z" fill="url(#footerArcGrad)" />
+        <defs>
+          <linearGradient id="footerArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3B1200" />
+            <stop offset="30%" stop-color="#9E3100" />
+            <stop offset="50%" stop-color="#B83B00" />
+            <stop offset="70%" stop-color="#9E3100" />
+            <stop offset="100%" stop-color="#3B1200" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="container footer-container">
+      <img src="/assets/logo.png" alt="Shopee Curso" class="brand-logo footer-logo" loading="lazy" decoding="async" />
+
+      <nav class="footer-links" aria-label="Links institucionais">
+        <a href="/termos.html">Termos de Uso</a>
+        <span>–</span>
+        <a href="/privacidade.html">Políticas de Privacidade</a>
+        <span>–</span>
+        <a href="mailto:fpj.inovacaodigital@gmail.com">Contato</a>
+      </nav>
+
+      <p class="footer-disclaimer">
+        Página independente de educação para afiliados. Não somos a Shopee e este curso não é oficial nem endossado pela Shopee. Este produto não garante a obtenção de resultados. Qualquer referência ao desempenho de uma estratégia não deve ser interpretada como uma garantia de resultados. Para garantir que as estratégias tragam resultados, é necessário aplicar todos os ensinamentos conforme o recomendado. Os resultados podem variar e dependem unicamente de cada pessoa em colocar em prática as estratégias aprendidas.
+      </p>
+
+      <p class="footer-copyright">
+        Shopee Curso • FPJ Inovação Digital • Suporte: fpj.inovacaodigital@gmail.com
+      </p>
+    </div>
+  </footer>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
