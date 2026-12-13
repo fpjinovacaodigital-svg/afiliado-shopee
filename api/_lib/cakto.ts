@@ -2,8 +2,9 @@ import crypto from 'crypto';
 
 export const CAKTO_API_BASE = 'https://api.cakto.com.br/public_api';
 export const EXPECTED_PRICE_CENTS = 4700; // R$ 47,00
+export const DEFAULT_BUYER_SERVICE_FEE_CENTS = 99; // R$ 0,99 taxa de serviço
 export const MAX_OFFER_INSTALLMENTS = 11; // Oferta ativa de R$47 permite até 11x (nunca 12x)
-export const MIN_MULTIPAYMENT_PART_CENTS = 500; // R$ 5,00 mínimo documentado pela Cakto por parte
+export const MIN_MULTIPAYMENT_PART_CENTS = 500; // R$ 5,00 mínimo documentado por parte
 
 export interface CaktoConfigStatus {
   transparentEnabled: boolean;
@@ -384,8 +385,8 @@ export async function getLiveOfferAndFeesSnapshot(): Promise<LiveOfferAndFeesSna
     offerName: 'Shopee Curso',
     maxInstallments: MAX_OFFER_INSTALLMENTS,
     minPartCents: MIN_MULTIPAYMENT_PART_CENTS,
-    buyerServiceFeeCents: 0,
-    buyerServiceFeeLabel: null,
+    buyerServiceFeeCents: DEFAULT_BUYER_SERVICE_FEE_CENTS,
+    buyerServiceFeeLabel: 'Taxa de serviço',
     ratesAvailable: false,
     installmentOptions: buildRealInstallmentOptions(
       EXPECTED_PRICE_CENTS,
@@ -394,7 +395,7 @@ export async function getLiveOfferAndFeesSnapshot(): Promise<LiveOfferAndFeesSna
       false,
       new Map(),
       false,
-      0
+      DEFAULT_BUYER_SERVICE_FEE_CENTS
     ),
     smartInstallment: {
       eligible: false,
@@ -520,8 +521,8 @@ export async function getLiveOfferAndFeesSnapshot(): Promise<LiveOfferAndFeesSna
     }
 
     let feesLoaded = false;
-    let buyerServiceFeeCents = 0;
-    let buyerServiceFeeLabel: string | null = null;
+    let buyerServiceFeeCents = DEFAULT_BUYER_SERVICE_FEE_CENTS;
+    let buyerServiceFeeLabel: string | null = 'Taxa de serviço';
     const baseInterestByCount = new Map<number, number | null>();
 
     if (feesResp?.ok) {

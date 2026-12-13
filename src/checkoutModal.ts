@@ -403,23 +403,26 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
   let isSubmitting = false;
   let intentIdempotencyKey = generateUuidV4();
   let sdkInstance: CaktoSdkInstance | null = null;
+  const defaultFeeCents = 99; // R$ 0,99 taxa de serviço
+  const defaultPriceCents = Math.round(opts.priceBrl * 100);
+  const defaultTotalCents = defaultPriceCents + defaultFeeCents;
   let serverCfg: ServerCheckoutConfig = {
     transparentReady: false,
     transparentEnabled: false,
     configured: false,
     missingServerVars: [],
     priceBrl: opts.priceBrl,
-    priceCents: Math.round(opts.priceBrl * 100),
+    priceCents: defaultPriceCents,
     maxInstallments: 11,
     minPartCents: 500,
-    buyerServiceFeeCents: 0,
-    buyerServiceFeeLabel: null,
+    buyerServiceFeeCents: defaultFeeCents,
+    buyerServiceFeeLabel: 'Taxa de serviço',
     ratesAvailable: false,
     installmentOptions: Array.from({ length: 11 }, (_, idx) => ({
       installments: idx + 1,
       interestPercentage: idx === 0 ? 0 : null,
-      installmentCents: idx === 0 ? Math.round(opts.priceBrl * 100) : null,
-      totalCents: idx === 0 ? Math.round(opts.priceBrl * 100) : null,
+      installmentCents: idx === 0 ? defaultTotalCents : null,
+      totalCents: idx === 0 ? defaultTotalCents : null,
       hasInterest: idx > 0,
     })),
     smartInstallment: {
@@ -500,7 +503,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
 
             <section class="ck-card">
               <div class="ck-card-title">2. Forma de Pagamento</div>
-              <p class="ck-card-sub">Escolha seu método de pagamento abaixo. Sem taxas ocultas.</p>
+              <p class="ck-card-sub">Escolha seu método de pagamento abaixo. Valores e taxas exibidos com transparência.</p>
 
               <div class="ck-method-list" role="radiogroup" aria-label="Forma de pagamento">
                 <!-- 1. PIX -->
@@ -673,7 +676,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
             <div class="ck-parts-card" id="ckInlinePartsCard" hidden></div>
 
             <button type="submit" class="ck-submit-btn" id="ckSubmitBtn">
-              ${ICON_LOCK_SVG} <span id="ckSubmitLabel">Finalizar compra • R$ ${opts.priceBrl},00</span>
+              ${ICON_LOCK_SVG} <span id="ckSubmitLabel">Finalizar compra • ${formatCentsBrl(defaultTotalCents)}</span>
             </button>
 
             <p class="ck-processor-line">
@@ -736,15 +739,15 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
                 <span>Subtotal</span>
                 <strong id="ckSumSubtotal">R$ ${opts.priceBrl},00</strong>
               </div>
-              <div class="ck-summary-row" id="ckSumFeeRow" hidden>
+              <div class="ck-summary-row" id="ckSumFeeRow">
                 <span id="ckSumFeeLabel">Taxa de serviço</span>
-                <strong id="ckSumFeeVal">R$ 0,00</strong>
+                <strong id="ckSumFeeVal">${formatCentsBrl(defaultFeeCents)}</strong>
               </div>
               <div class="ck-summary-row ck-summary-total">
                 <span>Total</span>
-                <strong id="ckSumTotal">R$ ${opts.priceBrl},00</strong>
+                <strong id="ckSumTotal">${formatCentsBrl(defaultTotalCents)}</strong>
               </div>
-              <p class="ck-summary-note" id="ckSumMethodDetail">Pix à vista • R$ ${opts.priceBrl},00</p>
+              <p class="ck-summary-note" id="ckSumMethodDetail">Pix à vista • ${formatCentsBrl(defaultTotalCents)}</p>
             </div>
 
             <div class="ck-trust-list">
