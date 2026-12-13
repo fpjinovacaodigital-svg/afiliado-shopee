@@ -130,7 +130,7 @@ export function initBelowFoldInteractions(): void {
       const obs = new IntersectionObserver(
         (entries) => {
           const visible = entries.some((e) => e.isIntersecting);
-          marqueeTrack.style.animationPlayState = visible ? 'running' : 'paused';
+          marqueeTrack.style.animationPlayState = visible ? '' : 'paused';
         },
         { rootMargin: '120px 0px' }
       );

@@ -490,8 +490,10 @@ button { font-family: inherit; cursor: pointer; }
 
 .secrets-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  max-width: 920px;
+  margin: 0 auto;
 }
 
 .secret-card {
