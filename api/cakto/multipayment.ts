@@ -298,7 +298,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         parts: normalizedParts,
         canSuggestRecovery: true,
         error:
-          'O Cartão 1 foi aprovado, mas o Cartão 2 foi recusado. O acesso só é liberado com o valor completo pago. Caso o estorno automático do Cartão 1 não ocorra, fale com fpj.inovacaodigital@gmail.com informando o pedido.',
+          'O Cartão 1 foi aprovado, mas o Cartão 2 foi recusado. O acesso só é liberado com o valor completo pago. Caso o estorno automático do Cartão 1 não ocorra, acione o suporte informando o número do pedido.',
       });
     }
 

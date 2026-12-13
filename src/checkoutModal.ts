@@ -373,6 +373,49 @@ const ICON_LOCK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="non
 const ICON_PIX_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2 15.8 6l-3.8 3.8L8.2 6 12 2.2zm0 19.6L8.2 18l3.8-3.8 3.8 3.8L12 21.8zM2.2 12 6 8.2 9.8 12 6 15.8 2.2 12zm19.6 0L18 15.8 14.2 12 18 8.2 21.8 12z"/></svg>`;
 const ICON_CARD_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`;
 
+const CHECKOUT_FOOTER_BADGES_HTML = `
+  <footer class="ck-footer" aria-label="Formas de pagamento e segurança">
+    <div class="ck-footer-group">
+      <span class="ck-footer-label">Formas e bandeiras aceitas</span>
+      <div class="ck-badge-row">
+        <span class="ck-pay-badge ck-pay-pix" title="Pix">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#32BCAD" aria-hidden="true"><path d="M12 2.2 15.8 6l-3.8 3.8L8.2 6 12 2.2zm0 19.6L8.2 18l3.8-3.8 3.8 3.8L12 21.8zM2.2 12 6 8.2 9.8 12 6 15.8 2.2 12zm19.6 0L18 15.8 14.2 12 18 8.2 21.8 12z"/></svg>
+          <span>pix</span>
+        </span>
+        <span class="ck-pay-badge ck-pay-visa" title="Visa">
+          <svg width="36" height="12" viewBox="0 0 48 16" aria-hidden="true"><text x="24" y="13" text-anchor="middle" fill="#1A1F71" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="14" letter-spacing="0.5">VISA</text></svg>
+        </span>
+        <span class="ck-pay-badge ck-pay-mc" title="Mastercard">
+          <svg width="28" height="18" viewBox="0 0 32 20" aria-hidden="true"><circle cx="12" cy="10" r="7.5" fill="#EB001B"/><circle cx="20" cy="10" r="7.5" fill="#F79E1B" fill-opacity="0.9"/></svg>
+        </span>
+        <span class="ck-pay-badge ck-pay-elo" title="Elo">
+          <svg width="34" height="16" viewBox="0 0 44 18" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="#EF4123"/><circle cx="12" cy="9" r="3.4" fill="#FFCB05" fill-opacity="0.9"/><circle cx="10" cy="12" r="2.6" fill="#00A4E0" fill-opacity="0.9"/><text x="29" y="13" text-anchor="middle" fill="#0F172A" font-family="Arial,sans-serif" font-weight="800" font-size="12">elo</text></svg>
+        </span>
+        <span class="ck-pay-badge ck-pay-amex" title="American Express">
+          <svg width="38" height="14" viewBox="0 0 48 16" aria-hidden="true"><rect width="48" height="16" rx="3" fill="#006FCF"/><text x="24" y="11.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.4">AMEX</text></svg>
+        </span>
+        <span class="ck-pay-badge ck-pay-hiper" title="Hipercard">
+          <svg width="52" height="14" viewBox="0 0 64 16" aria-hidden="true"><rect width="64" height="16" rx="3" fill="#822124"/><text x="32" y="11.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="800" font-style="italic" font-size="8.8">Hipercard</text></svg>
+        </span>
+        <span class="ck-pay-badge ck-pay-picpay" title="PicPay">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#21C25E"/><path d="M8 17V7h5.2a3.5 3.5 0 0 1 0 7H10.5v3H8zm2.5-5.3h2.4a1.2 1.2 0 1 0 0-2.4h-2.4v2.4z" fill="#FFFFFF"/></svg>
+          <span>PicPay</span>
+        </span>
+        <span class="ck-pay-badge ck-pay-mp" title="Mercado Pago">
+          <svg width="16" height="14" viewBox="0 0 28 20" aria-hidden="true"><ellipse cx="14" cy="10" rx="12.5" ry="8.5" fill="#009EE3"/><path d="M7.5 10.5c2-2.2 4.5-2.6 6.5-.8 2-1.8 4.5-1.4 6.5.8-1.8 1.9-4.1 2.4-6.5.9-2.4 1.5-4.7 1-6.5-.9z" fill="#FFFFFF"/></svg>
+          <span>Mercado Pago</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="ck-footer-group ck-footer-sec">
+      <span class="ck-sec-seal">${ICON_LOCK_SVG} SSL 256-bit</span>
+      <span class="ck-sec-seal">✓ Compra Garantida</span>
+      <span class="ck-sec-seal">🛡️ Antifraude Ativo</span>
+    </div>
+  </footer>
+`;
+
 let modalRoot: HTMLDivElement | null = null;
 let activePollTimer: number | undefined;
 let activeExpTimer: number | undefined;
@@ -459,7 +502,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
           <img src="/favicon-192.png" alt="Shopee Curso" width="40" height="40" class="ck-brand-icon" />
           <div>
             <h3 id="ckHeading">Shopee Curso</h3>
-            <p>Checkout Seguro • Produtor FPJ Inovação Digital</p>
+            <p>Checkout Seguro • Compra 100% Protegida</p>
           </div>
         </div>
         <div class="ck-header-right">
@@ -761,7 +804,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
               </div>
               <div class="ck-trust-item">
                 <span class="ck-trust-dot">✓</span>
-                <span><strong>Suporte ao aluno:</strong> fpj.inovacaodigital@gmail.com</span>
+                <span><strong>Suporte ao aluno:</strong> atendimento pela área de membros após a compra.</span>
               </div>
             </div>
 
@@ -771,6 +814,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
           </div>
         </aside>
       </div>
+      ${CHECKOUT_FOOTER_BADGES_HTML}
     </div>
   `;
 
@@ -1272,7 +1316,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
               );
             }
             pixHint.textContent =
-              'O Pix da segunda parte expirou e não pode ser reemitido isoladamente sem nova cobrança; para evitar cobrança duplicada no cartão já aprovado, fale com fpj.inovacaodigital@gmail.com informando o pedido ' +
+              'O Pix da segunda parte expirou e não pode ser reemitido isoladamente sem nova cobrança; para evitar cobrança duplicada no cartão já aprovado, acione o suporte informando o pedido ' +
               params.orderId +
               '.';
           } else {
