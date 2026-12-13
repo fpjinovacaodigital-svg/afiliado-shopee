@@ -40,7 +40,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 
   const cfg = getCaktoServerConfig();
   if (!cfg.configured) {
-    return sendJson(res, 503, { error: 'Consulta de pedido indisponível sem credenciais Cakto.' });
+    return sendJson(res, 503, { error: 'Consulta de pedido indisponível no momento.' });
   }
 
   try {

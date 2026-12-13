@@ -60,7 +60,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   if (!cfg.transparentEnabled || !cfg.configured) {
     return sendJson(res, 503, {
       code: 'CHECKOUT_STANDBY',
-      message: 'Checkout direto em modo de espera. Finalize pela opção segura da Cakto.',
+      message: 'Checkout direto em modo de espera. Finalize pela opção segura de pagamento.',
       missingServerVars: cfg.missing,
     });
   }

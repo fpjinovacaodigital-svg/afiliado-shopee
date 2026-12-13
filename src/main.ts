@@ -183,20 +183,19 @@ function scheduleBelowFoldAndTracking(): void {
   window.addEventListener('scroll', onFirstScrollOrTouch, { passive: true, once: true });
   window.addEventListener('pointerdown', onFirstScrollOrTouch, { passive: true, once: true });
 
-  // Carrega em idle mesmo sem rolagem
+  // Carrega em idle ou após load sem bloquear FCP/LCP
+  const bootDeferred = () => {
+    loadBelowFold();
+    initMetaPixelDeferred();
+  };
   const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void })
     .requestIdleCallback;
   if (idle) {
-    idle(() => {
-      loadBelowFold();
-      initMetaPixelDeferred();
-    }, { timeout: 2200 });
+    idle(bootDeferred, { timeout: 1500 });
   } else {
-    window.setTimeout(() => {
-      loadBelowFold();
-      initMetaPixelDeferred();
-    }, 1200);
+    window.setTimeout(bootDeferred, 800);
   }
+  window.addEventListener('load', bootDeferred, { once: true });
 
   // ViewContent quando a oferta entrar na tela
   const offer = document.getElementById('oferta');

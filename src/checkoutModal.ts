@@ -342,7 +342,7 @@ function buildInstallmentLabel(opt: InstallmentOption): string {
     }
     return `${opt.installments}x de ${instStr} (sem juros • total ${totalStr})`;
   }
-  return `${opt.installments}x no cartão (valor e juros confirmados pela Cakto)`;
+  return `${opt.installments}x no cartão (valor e juros calculados no pagamento)`;
 }
 
 function renderCardFieldsHtml(prefix: string, title?: string): string {
@@ -468,7 +468,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
       <div class="ck-body">
         <div class="ck-main-col">
           <div class="ck-standby-banner" id="ckStandbyBanner" hidden>
-            <strong>Checkout em modo de contingência:</strong> preencha seus dados abaixo para concluir sua inscrição no ambiente oficial da Cakto.
+            <strong>Checkout seguro:</strong> preencha seus dados abaixo para concluir sua inscrição no ambiente criptografado de pagamento.
           </div>
 
           <form class="ck-form" id="ckForm" novalidate>
@@ -528,7 +528,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
                     <span class="ck-method-icon">${ICON_CARD_SVG}</span>
                     <span class="ck-method-meta">
                       <strong>Cartão de crédito</strong>
-                      <small id="ckCardSubtitle">Parcele em até 11x pela Cakto</small>
+                      <small id="ckCardSubtitle">Parcele em até 11x no cartão</small>
                     </span>
                   </button>
                   <div class="ck-method-panel" data-panel="credit_card" hidden>
@@ -540,7 +540,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
                       <select id="ckCard1Installments"></select>
                     </div>
                     <p class="ck-sdk-note" id="ckCardSdkNote">
-                      ${ICON_LOCK_SVG} Dados tokenizados diretamente no navegador pelo SDK oficial da Cakto.
+                      ${ICON_LOCK_SVG} Dados criptografados e tokenizados com segurança diretamente no navegador.
                     </p>
                   </div>
                 </div>
@@ -591,7 +591,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
                       </div>
                     </div>
                     <p class="ck-panel-info">
-                      Cada cartão é tokenizado separadamente pelo SDK da Cakto. O acesso é liberado somente após a aprovação das duas partes.
+                      Cada cartão é processado e tokenizado com segurança de forma independente. O acesso é liberado somente após a aprovação das duas partes.
                     </p>
                   </div>
                 </div>
@@ -677,7 +677,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
             </button>
 
             <p class="ck-processor-line">
-              ${ICON_LOCK_SVG} Pagamento processado com segurança pela Cakto. Acesso enviado no e-mail da compra.
+              ${ICON_LOCK_SVG} Pagamento processado com segurança em ambiente criptografado. Acesso enviado no e-mail da compra.
             </p>
           </form>
 
@@ -737,7 +737,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
                 <strong id="ckSumSubtotal">R$ ${opts.priceBrl},00</strong>
               </div>
               <div class="ck-summary-row" id="ckSumFeeRow" hidden>
-                <span id="ckSumFeeLabel">Taxa de serviço Cakto</span>
+                <span id="ckSumFeeLabel">Taxa de serviço</span>
                 <strong id="ckSumFeeVal">R$ 0,00</strong>
               </div>
               <div class="ck-summary-row ck-summary-total">
@@ -949,13 +949,13 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
     // Para partes divididas (Dois Cartões / Cartão + Pix), usa o limite real de parcelas (até 11x) sem inventar valor da fatia
     const partOptsHtml = Array.from({ length: serverCfg.maxInstallments }, (_, i) => {
       const n = i + 1;
-      return `<option value="${n}">${n === 1 ? '1x à vista' : `${n}x (juros conforme tabela Cakto)`}</option>`;
+      return `<option value="${n}">${n === 1 ? '1x à vista' : `${n}x (juros conforme operadora)`}</option>`;
     }).join('');
     tcInst1.innerHTML = partOptsHtml;
     tcInst2.innerHTML = partOptsHtml;
     cpInst.innerHTML = partOptsHtml;
 
-    cardSubtitle.textContent = `Parcele em até ${serverCfg.maxInstallments}x pela Cakto`;
+    cardSubtitle.textContent = `Parcele em até ${serverCfg.maxInstallments}x no cartão`;
 
     if (serverCfg.smartInstallment.eligible && serverCfg.smartInstallment.options.length > 0) {
       smartWrap.hidden = false;
@@ -1008,7 +1008,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
 
     if (feeCents > 0) {
       sumFeeRow.hidden = false;
-      sumFeeLabel.textContent = serverCfg.buyerServiceFeeLabel || 'Taxa de serviço Cakto';
+      sumFeeLabel.textContent = serverCfg.buyerServiceFeeLabel || 'Taxa de serviço';
       sumFeeVal.textContent = formatCentsBrl(feeCents);
     } else {
       sumFeeRow.hidden = true;
@@ -1024,7 +1024,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
         displayTotalCents = opt.totalCents;
         detail = `${n}x de ${formatCentsBrl(opt.installmentCents)} no cartão`;
       } else {
-        detail = n === 1 ? `1x de ${formatCentsBrl(displayTotalCents)} no cartão` : `${n}x no cartão (total confirmado pela Cakto)`;
+        detail = n === 1 ? `1x de ${formatCentsBrl(displayTotalCents)} no cartão` : `${n}x no cartão (total confirmado no pagamento)`;
       }
     } else if (selectedMethod === 'two_cards') {
       const t1 = parseCurrencyInputToCents(tcAmount1.value);
@@ -1079,8 +1079,8 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
     const cardSdkNote = overlay.querySelector('#ckCardSdkNote') as HTMLParagraphElement | null;
     if (cardSdkNote) {
       cardSdkNote.innerHTML = canUseDirectCard
-        ? `${ICON_LOCK_SVG} Dados tokenizados diretamente no navegador pelo SDK oficial da Cakto.`
-        : `${ICON_LOCK_SVG} Os dados do cartão serão preenchidos no ambiente criptografado da Cakto.`;
+        ? `${ICON_LOCK_SVG} Dados criptografados e tokenizados com segurança diretamente no navegador.`
+        : `${ICON_LOCK_SVG} Os dados do cartão serão preenchidos no ambiente criptografado de pagamento.`;
     }
 
     updateSplitSummaryUi();
@@ -1269,7 +1269,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
               );
             }
             pixHint.textContent =
-              'O Pix da segunda parte expirou. A API oficial da Cakto não permite reemitir apenas a parte Pix sem nova cobrança; para evitar cobrança duplicada no cartão já aprovado, fale com fpj.inovacaodigital@gmail.com informando o pedido ' +
+              'O Pix da segunda parte expirou e não pode ser reemitido isoladamente sem nova cobrança; para evitar cobrança duplicada no cartão já aprovado, fale com fpj.inovacaodigital@gmail.com informando o pedido ' +
               params.orderId +
               '.';
           } else {
@@ -1403,7 +1403,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
       const a1 = parseCurrencyInputToCents(tcAmount1.value);
       const a2 = parseCurrencyInputToCents(tcAmount2.value);
       if (a1 < serverCfg.minPartCents || a2 < serverCfg.minPartCents) {
-        showError(`O valor mínimo permitido pela Cakto em cada cartão é ${formatCentsBrl(serverCfg.minPartCents)}.`);
+        showError(`O valor mínimo permitido em cada cartão é ${formatCentsBrl(serverCfg.minPartCents)}.`);
         return;
       }
       if (a1 + a2 !== serverCfg.priceCents) {
@@ -1416,7 +1416,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
       const aCard = parseCurrencyInputToCents(cpCardAmount.value);
       const aPix = parseCurrencyInputToCents(cpPixAmount.value);
       if (aCard < serverCfg.minPartCents || aPix < serverCfg.minPartCents) {
-        showError(`O valor mínimo permitido pela Cakto em cada parte é ${formatCentsBrl(serverCfg.minPartCents)}.`);
+        showError(`O valor mínimo permitido em cada parte é ${formatCentsBrl(serverCfg.minPartCents)}.`);
         return;
       }
       if (aCard + aPix !== serverCfg.priceCents) {
@@ -1431,7 +1431,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
     if (!serverCfg.transparentReady || (needsCardSdk && !sdkInstance)) {
       isSubmitting = true;
       submitBtn.disabled = true;
-      submitLabel.textContent = 'Abrindo checkout seguro Cakto...';
+      submitLabel.textContent = 'Abrindo pagamento seguro...';
       const url = buildPrefilledCaktoUrl(opts.fallbackUrl, {
         name,
         email,
@@ -1545,7 +1545,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
         if (data.status === 'paid' || data.status === 'approved') {
           showApprovedScreen(data.orderId || intentIdempotencyKey, email);
         } else {
-          showError('Pagamento em análise pela Cakto. Acompanhe a confirmação no seu e-mail.');
+          showError('Pagamento em análise pela operadora. Acompanhe a confirmação no seu e-mail.');
         }
         return;
       }

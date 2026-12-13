@@ -39,7 +39,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   if (!cfg.transparentEnabled || !cfg.configured) {
     return sendJson(res, 503, {
       code: 'CHECKOUT_STANDBY',
-      message: 'Checkout direto em modo de espera. Finalize pela opção segura da Cakto.',
+      message: 'Checkout direto em modo de espera. Finalize pela opção segura de pagamento.',
       missingServerVars: cfg.missing,
     });
   }
@@ -116,7 +116,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     if (!qrCode) {
       console.error('[cakto-pix] Missing qrCode in Cakto response', { orderId, status });
       return sendJson(res, 502, {
-        error: 'A Cakto não retornou o código Pix. Tente novamente ou use o link de contingência.',
+        error: 'Não foi possível obter o código Pix agora. Tente novamente em instantes.',
       });
     }
 

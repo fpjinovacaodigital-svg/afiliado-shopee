@@ -12,18 +12,22 @@ export interface CaktoConfigStatus {
   hasWebhookSecret: boolean;
 }
 
+function cleanEnv(val: string | undefined): string {
+  return (val || '').trim().replace(/^["']|["']$/g, '');
+}
+
 export function getCaktoServerConfig(): CaktoConfigStatus {
   const missing: string[] = [];
-  if (!process.env.CAKTO_CLIENT_ID?.trim()) missing.push('CAKTO_CLIENT_ID');
-  if (!process.env.CAKTO_CLIENT_SECRET?.trim()) missing.push('CAKTO_CLIENT_SECRET');
-  if (!process.env.CAKTO_OFFER_ID?.trim()) missing.push('CAKTO_OFFER_ID');
+  if (!cleanEnv(process.env.CAKTO_CLIENT_ID)) missing.push('CAKTO_CLIENT_ID');
+  if (!cleanEnv(process.env.CAKTO_CLIENT_SECRET)) missing.push('CAKTO_CLIENT_SECRET');
+  if (!cleanEnv(process.env.CAKTO_OFFER_ID)) missing.push('CAKTO_OFFER_ID');
 
-  const transparentEnabled = process.env.CAKTO_TRANSPARENT_ENABLED === 'true';
+  const transparentEnabled = cleanEnv(process.env.CAKTO_TRANSPARENT_ENABLED) === 'true';
   return {
     transparentEnabled,
     configured: missing.length === 0,
     missing,
-    hasWebhookSecret: Boolean(process.env.CAKTO_WEBHOOK_SECRET?.trim()),
+    hasWebhookSecret: Boolean(cleanEnv(process.env.CAKTO_WEBHOOK_SECRET)),
   };
 }
 
@@ -36,8 +40,8 @@ export async function getCaktoAccessToken(): Promise<string> {
     return cachedToken.value;
   }
 
-  const clientId = process.env.CAKTO_CLIENT_ID?.trim();
-  const clientSecret = process.env.CAKTO_CLIENT_SECRET?.trim();
+  const clientId = cleanEnv(process.env.CAKTO_CLIENT_ID);
+  const clientSecret = cleanEnv(process.env.CAKTO_CLIENT_SECRET);
   if (!clientId || !clientSecret) {
     throw new Error('CAKTO_CREDENTIALS_MISSING');
   }
@@ -546,7 +550,7 @@ export async function getLiveOfferAndFeesSnapshot(): Promise<LiveOfferAndFeesSna
             if (totalFee > buyerServiceFeeCents) {
               buyerServiceFeeCents = totalFee;
               buyerServiceFeeLabel =
-                typeof fee.name === 'string' && fee.name.trim() ? fee.name.trim() : 'Taxa de serviço Cakto';
+                typeof fee.name === 'string' && fee.name.trim() ? fee.name.trim() : 'Taxa de serviço';
             }
           }
         }
@@ -719,7 +723,7 @@ export function validateMultipaymentParts(
   if (cents1 < MIN_MULTIPAYMENT_PART_CENTS || cents2 < MIN_MULTIPAYMENT_PART_CENTS) {
     return {
       ok: false,
-      error: 'O valor mínimo permitido pela Cakto em cada parte é de R$ 5,00.',
+      error: 'O valor mínimo permitido em cada parte é de R$ 5,00.',
     };
   }
   if (cents1 + cents2 !== expectedTotalCents) {
@@ -845,7 +849,7 @@ export function mapCaktoHttpError(
     return {
       httpStatus: 503,
       message:
-        'Checkout direto temporariamente indisponível por permissão de credenciais. Tente novamente ou use a opção segura da Cakto.',
+        'Checkout direto temporariamente indisponível por permissão de credenciais. Tente novamente em instantes.',
     };
   }
   if (status === 400 || status === 422) {
@@ -856,7 +860,7 @@ export function mapCaktoHttpError(
   }
   return {
     httpStatus: 502,
-    message: 'Instabilidade momentânea ao comunicar com a Cakto. Tente novamente em instantes.',
+    message: 'Instabilidade momentânea ao comunicar com a operadora de pagamento. Tente novamente em instantes.',
   };
 }
 
