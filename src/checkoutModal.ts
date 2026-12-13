@@ -772,8 +772,8 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
             <div class="ck-summary-product">
               <img src="/favicon-192.png" alt="Shopee Curso" width="48" height="48" class="ck-summary-thumb" />
               <div>
-                <strong>Shopee Curso</strong>
-                <small>Acesso completo às 20 videoaulas • Liberação imediata</small>
+                <strong>Shopee Curso — Curso Completo</strong>
+                <small>20 videoaulas passo a passo pelo celular • Acesso imediato</small>
               </div>
             </div>
 
@@ -807,10 +807,6 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
                 <span><strong>Suporte ao aluno:</strong> atendimento pela área de membros após a compra.</span>
               </div>
             </div>
-
-            <p class="ck-legal-note">
-              Página independente de educação para afiliados. Não somos a Shopee e este curso não é oficial nem endossado pela Shopee. Resultados podem variar e não são garantidos.
-            </p>
           </div>
         </aside>
       </div>
