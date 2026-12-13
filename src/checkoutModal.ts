@@ -773,7 +773,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
               <img src="/favicon-192.png" alt="Shopee Curso" width="48" height="48" class="ck-summary-thumb" />
               <div>
                 <strong>Shopee Curso</strong>
-                <small>Conteúdo base 2022 + Espaço Atualização 2026</small>
+                <small>Acesso completo às 20 videoaulas • Liberação imediata</small>
               </div>
             </div>
 
