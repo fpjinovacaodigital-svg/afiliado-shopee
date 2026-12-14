@@ -407,12 +407,6 @@ const CHECKOUT_FOOTER_BADGES_HTML = `
         </span>
       </div>
     </div>
-
-    <div class="ck-footer-group ck-footer-sec">
-      <span class="ck-sec-seal">${ICON_LOCK_SVG} SSL 256-bit</span>
-      <span class="ck-sec-seal">✓ Compra Garantida</span>
-      <span class="ck-sec-seal">🛡️ Antifraude Ativo</span>
-    </div>
   </footer>
 `;
 
@@ -773,7 +767,7 @@ export function openProfessionalCheckout(opts: CheckoutOptions): void {
               <img src="/favicon-192.png" alt="Shopee Curso" width="48" height="48" class="ck-summary-thumb" />
               <div>
                 <strong>Shopee Curso — Curso Completo</strong>
-                <small>20 videoaulas passo a passo pelo celular • Acesso imediato</small>
+                <small>Acesso imediato</small>
               </div>
             </div>
 
