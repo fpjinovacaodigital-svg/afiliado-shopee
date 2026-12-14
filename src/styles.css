@@ -371,7 +371,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .video-big-play[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .play-blue-circle {
@@ -408,9 +408,9 @@ button { font-family: inherit; cursor: pointer; }
 .video-progress-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: #FF5500; transition: width 0.15s linear; }
 .video-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .video-controls-left, .video-controls-right { display: flex; align-items: center; gap: 12px; }
-.vc-btn { background: transparent; border: none; color: #FFFFFF; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; opacity: 0.92; }
+.vc-btn { background: transparent; border: none; color: #FFFFFF; width: 30px; height: 30px; padding: 0; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; opacity: 0.92; }
 .vc-btn:hover { opacity: 1; transform: scale(1.1); }
-.vc-btn svg { width: 20px; height: 20px; }
+.vc-btn svg { width: 20px; height: 20px; display: block; flex-shrink: 0; }
 .vc-btn svg[hidden] { display: none !important; }
 .vc-time { font-size: 13px; color: #F2F2F2; font-variant-numeric: tabular-nums; }
 

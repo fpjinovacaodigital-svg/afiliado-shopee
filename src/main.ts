@@ -41,12 +41,17 @@ function initHeroVsl(): void {
     return;
   }
 
-  const iconPlay = playBtn.querySelector('.icon-play') as HTMLElement | null;
-  const iconPause = playBtn.querySelector('.icon-pause') as HTMLElement | null;
-  const iconVol = muteBtn.querySelector('.icon-vol') as HTMLElement | null;
-  const iconMuted = muteBtn.querySelector('.icon-muted') as HTMLElement | null;
+  const iconPlay = playBtn.querySelector('.icon-play');
+  const iconPause = playBtn.querySelector('.icon-pause');
+  const iconVol = muteBtn.querySelector('.icon-vol');
+  const iconMuted = muteBtn.querySelector('.icon-muted');
   const speeds = [1, 1.25, 1.5, 2];
   let speedIdx = 0;
+
+  const setSvgVisible = (el: Element | null, visible: boolean) => {
+    if (!el) return;
+    el.toggleAttribute('hidden', !visible);
+  };
 
   const formatTime = (totalSec: number) => {
     if (!Number.isFinite(totalSec) || totalSec < 0) return '00:00';
@@ -67,9 +72,10 @@ function initHeroVsl(): void {
 
   const syncPlayState = () => {
     const playing = !video.paused && !video.ended;
-    if (iconPlay) iconPlay.hidden = playing;
-    if (iconPause) iconPause.hidden = !playing;
-    bigPlay.hidden = playing;
+    setSvgVisible(iconPlay, !playing);
+    setSvgVisible(iconPause, playing);
+    playBtn.setAttribute('aria-label', playing ? 'Pausar vídeo' : 'Reproduzir vídeo');
+    bigPlay.toggleAttribute('hidden', playing);
     if (playing) stage.classList.add('is-started');
   };
 
@@ -86,9 +92,12 @@ function initHeroVsl(): void {
     if (video.paused || video.ended) {
       stage.classList.add('is-started');
       ensureVideoSource();
-      video.play().catch(() => {});
+      video.play().then(syncPlayState).catch(() => {
+        syncPlayState();
+      });
     } else {
       video.pause();
+      syncPlayState();
     }
   };
 
@@ -100,6 +109,7 @@ function initHeroVsl(): void {
   playBtn.addEventListener('click', togglePlay);
 
   video.addEventListener('play', syncPlayState);
+  video.addEventListener('playing', syncPlayState);
   video.addEventListener('pause', syncPlayState);
   video.addEventListener('ended', () => {
     stage.classList.remove('is-started');
@@ -111,9 +121,12 @@ function initHeroVsl(): void {
 
   muteBtn.addEventListener('click', () => {
     video.muted = !video.muted;
-    if (iconVol) iconVol.hidden = video.muted;
-    if (iconMuted) iconMuted.hidden = !video.muted;
+    setSvgVisible(iconVol, !video.muted);
+    setSvgVisible(iconMuted, video.muted);
+    muteBtn.setAttribute('aria-label', video.muted ? 'Ativar som' : 'Silenciar vídeo');
   });
+
+  syncPlayState();
 
   progressWrap.addEventListener('click', (e) => {
     const dur = video.duration;
