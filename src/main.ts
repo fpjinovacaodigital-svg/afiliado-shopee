@@ -8,11 +8,9 @@ import {
 export const SITE_CONFIG = {
   COURSE_NAME: 'Shopee Curso',
   PRICE_BRL: 47,
-  CHECKOUT_FALLBACK_URL:
+  CHECKOUT_URL:
     (import.meta.env.VITE_CAKTO_CHECKOUT_URL || '').trim() ||
     'https://pay.cakto.com.br/3e427ix_1370075',
-  TRANSPARENT_CHECKOUT_ENABLED:
-    import.meta.env.VITE_CAKTO_TRANSPARENT_ENABLED === 'true',
 };
 
 // 1. Ativa Google Fonts de forma não bloqueante (compatível com CSP strict)
@@ -157,24 +155,38 @@ function initHeroVsl(): void {
   });
 }
 
-// 3. CTAs de checkout profissional sob demanda (Pix, Cartão, Dois Cartões, Cartão + Pix e Parcelamento Inteligente)
+// 3. CTAs apontando direto para o checkout hospedado (preservando UTMs e disparando InitiateCheckout)
+function buildCheckoutUrlWithUtms(baseUrl: string): string {
+  try {
+    const dest = new URL(baseUrl);
+    const currentParams = new URLSearchParams(window.location.search);
+    const allowedKeys = [
+      'utm_source',
+      'utm_medium',
+      'utm_campaign',
+      'utm_content',
+      'utm_term',
+      'src',
+      'sck',
+    ];
+    for (const key of allowedKeys) {
+      const val = currentParams.get(key);
+      if (val && !dest.searchParams.has(key)) {
+        dest.searchParams.set(key, val);
+      }
+    }
+    return dest.toString();
+  } catch {
+    return baseUrl;
+  }
+}
+
 function initCheckoutCtas(): void {
+  const checkoutHref = buildCheckoutUrlWithUtms(SITE_CONFIG.CHECKOUT_URL);
   document.querySelectorAll<HTMLAnchorElement>('[data-checkout-cta]').forEach((cta) => {
-    cta.href = SITE_CONFIG.CHECKOUT_FALLBACK_URL;
-    cta.addEventListener('click', (e) => {
-      e.preventDefault();
-      import('./checkoutModal')
-        .then((mod) =>
-          mod.openProfessionalCheckout({
-            fallbackUrl: SITE_CONFIG.CHECKOUT_FALLBACK_URL,
-            priceBrl: SITE_CONFIG.PRICE_BRL,
-            courseName: SITE_CONFIG.COURSE_NAME,
-          })
-        )
-        .catch(() => {
-          trackInitiateCheckout();
-          window.open(SITE_CONFIG.CHECKOUT_FALLBACK_URL, '_blank', 'noopener,noreferrer');
-        });
+    cta.href = checkoutHref;
+    cta.addEventListener('click', () => {
+      trackInitiateCheckout();
     });
   });
 }
