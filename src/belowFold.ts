@@ -1,8 +1,8 @@
 /**
- * Chunk carregado sob demanda (abaixo da dobra) para manter o JS inicial < 3 KB gzip
+ * Chunk carregado sob demanda (abaixo da dobra) para manter o JS inicial mínimo
  */
 export function initBelowFoldInteractions(): void {
-  // 0. Contador da Oferta Especial (59:33)
+  // 1. Contador da Oferta Especial (59:33)
   {
     const minEl = document.getElementById('cdMinutes');
     const secEl = document.getElementById('cdSeconds');
@@ -17,56 +17,6 @@ export function initBelowFoldInteractions(): void {
       };
       tick();
       window.setInterval(tick, 1000);
-    }
-  }
-
-  // 1. Simulador Ilustrativo de Comissões
-  {
-    const clicksEl = document.getElementById('simClicks') as HTMLInputElement | null;
-    const convEl = document.getElementById('simConv') as HTMLInputElement | null;
-    const ticketEl = document.getElementById('simTicket') as HTMLInputElement | null;
-    const rateEl = document.getElementById('simRate') as HTMLInputElement | null;
-
-    if (clicksEl && convEl && ticketEl && rateEl) {
-      const clicksVal = document.getElementById('simClicksVal');
-      const convVal = document.getElementById('simConvVal');
-      const ticketVal = document.getElementById('simTicketVal');
-      const rateVal = document.getElementById('simRateVal');
-      const monthlyOut = document.getElementById('simMonthlyOut');
-      const dailyOut = document.getElementById('simDailyOut');
-      const ordersOut = document.getElementById('simOrdersOut');
-      const simNote = document.getElementById('simCltCompare');
-      const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-
-      const recalc = () => {
-        const clicks = Number(clicksEl.value);
-        const conv = Number(convEl.value);
-        const ticket = Number(ticketEl.value);
-        const rate = Number(rateEl.value);
-
-        const dailyOrders = clicks * (conv / 100);
-        const monthlyOrders = Math.round(dailyOrders * 30);
-        const dailyCommission = dailyOrders * ticket * (rate / 100);
-        const monthlyCommission = dailyCommission * 30;
-
-        if (clicksVal) clicksVal.textContent = `${clicks} cliques/dia`;
-        if (convVal) convVal.textContent = `${conv.toFixed(1).replace('.', ',')}%`;
-        if (ticketVal) ticketVal.textContent = brl.format(ticket);
-        if (rateVal) rateVal.textContent = `${rate}%`;
-
-        if (dailyOut) dailyOut.textContent = brl.format(dailyCommission);
-        if (monthlyOut) monthlyOut.textContent = brl.format(monthlyCommission);
-        if (ordersOut) ordersOut.textContent = `${monthlyOrders} pedidos`;
-        if (simNote) {
-          simNote.textContent =
-            'Estimativa ilustrativa com base nos valores selecionados acima. Resultados reais variam.';
-        }
-      };
-
-      [clicksEl, convEl, ticketEl, rateEl].forEach((el) =>
-        el.addEventListener('input', recalc, { passive: true })
-      );
-      recalc();
     }
   }
 

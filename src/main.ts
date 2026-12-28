@@ -21,12 +21,13 @@ function activateNonBlockingFonts(): void {
   }
 }
 
-// 2. Player de Vídeo VSL sob demanda (0 bytes de vídeo baixados até clicar no Play)
+// 2. Player de Vídeo VSL com autoplay mudo em segundo plano (pós-LCP) + reinício do 00:00 com som ao clicar
 function initHeroVsl(): void {
   const frame = document.getElementById('vslFrame');
   const stage = document.getElementById('vslStage');
   const video = document.getElementById('vslVideo') as HTMLVideoElement | null;
   const bigPlay = document.getElementById('vslBigPlay');
+  const soundOverlay = document.getElementById('vslSoundOverlay');
   const playBtn = document.getElementById('vcPlayBtn');
   const muteBtn = document.getElementById('vcMuteBtn');
   const pipBtn = document.getElementById('vcPipBtn');
@@ -46,6 +47,13 @@ function initHeroVsl(): void {
   const speeds = [1, 1.25, 1.5, 2];
   let speedIdx = 0;
 
+  // Estados do player:
+  // - userActivated = false + isPreviewing = true -> rodando mudo em segundo plano com card "SEU VÍDEO JÁ COMEÇOU / CLIQUE PARA OUVIR"
+  // - userActivated = true -> usuário clicou para ouvir: reinicia de 00:00 com áudio ativo e controles normais
+  let userActivated = false;
+  let isPreviewing = false;
+  let previewScheduled = false;
+
   const setSvgVisible = (el: Element | null, visible: boolean) => {
     if (!el) return;
     el.toggleAttribute('hidden', !visible);
@@ -56,6 +64,13 @@ function initHeroVsl(): void {
     const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
     const s = String(Math.floor(totalSec % 60)).padStart(2, '0');
     return `${m}:${s}`;
+  };
+
+  const syncVolumeState = () => {
+    const isMuted = video.muted || video.volume === 0;
+    setSvgVisible(iconVol, !isMuted);
+    setSvgVisible(iconMuted, isMuted);
+    muteBtn.setAttribute('aria-label', isMuted ? 'Ativar som' : 'Silenciar vídeo');
   };
 
   const syncProgress = () => {
@@ -70,35 +85,157 @@ function initHeroVsl(): void {
 
   const syncPlayState = () => {
     const playing = !video.paused && !video.ended;
-    setSvgVisible(iconPlay, !playing);
-    setSvgVisible(iconPause, playing);
-    playBtn.setAttribute('aria-label', playing ? 'Pausar vídeo' : 'Reproduzir vídeo');
-    bigPlay.toggleAttribute('hidden', playing);
-    if (playing) stage.classList.add('is-started');
+    if (isPreviewing && !userActivated) {
+      setSvgVisible(iconPlay, true);
+      setSvgVisible(iconPause, false);
+      playBtn.setAttribute('aria-label', 'Assistir do início com som');
+      bigPlay.toggleAttribute('hidden', true);
+      soundOverlay?.toggleAttribute('hidden', false);
+      stage.classList.add('is-previewing');
+      stage.classList.remove('is-started');
+    } else if (userActivated) {
+      setSvgVisible(iconPlay, !playing);
+      setSvgVisible(iconPause, playing);
+      playBtn.setAttribute('aria-label', playing ? 'Pausar vídeo' : 'Reproduzir vídeo');
+      bigPlay.toggleAttribute('hidden', playing);
+      soundOverlay?.toggleAttribute('hidden', true);
+      stage.classList.remove('is-previewing');
+      stage.classList.add('is-started');
+    } else {
+      setSvgVisible(iconPlay, true);
+      setSvgVisible(iconPause, false);
+      playBtn.setAttribute('aria-label', 'Reproduzir vídeo');
+      bigPlay.toggleAttribute('hidden', false);
+      soundOverlay?.toggleAttribute('hidden', true);
+      stage.classList.remove('is-previewing');
+    }
+    syncVolumeState();
   };
 
   const ensureVideoSource = () => {
     const src = video.dataset.src;
     if (src && !video.getAttribute('src')) {
-      video.setAttribute('src', src);
+      video.src = src;
       video.preload = 'auto';
-      video.load();
+    }
+  };
+
+  // Inicia o vídeo de verdade desde 00:00 com áudio ativado (chamado no clique do usuário)
+  const startFromBeginningWithAudio = () => {
+    userActivated = true;
+    isPreviewing = false;
+    stage.classList.remove('is-previewing');
+    stage.classList.add('is-started');
+    soundOverlay?.toggleAttribute('hidden', true);
+    bigPlay.toggleAttribute('hidden', true);
+    ensureVideoSource();
+    video.loop = false;
+    video.muted = false;
+    video.volume = 1;
+    try {
+      video.currentTime = 0;
+    } catch {
+      // Se metadados ainda estiverem carregando, volta para 00:00 assim que carregar
+      video.addEventListener(
+        'loadedmetadata',
+        () => {
+          try {
+            video.currentTime = 0;
+          } catch {
+            // noop
+          }
+        },
+        { once: true }
+      );
+    }
+    syncProgress();
+    syncPlayState();
+    video
+      .play()
+      .then(() => {
+        syncPlayState();
+      })
+      .catch(() => {
+        syncPlayState();
+      });
+  };
+
+  // Autoplay silencioso em segundo plano (disparado apenas após o carregamento inicial para proteger LCP)
+  const startMutedBackgroundPreview = () => {
+    if (userActivated || isPreviewing) return;
+    // Respeita modo economia de dados no celular
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+
+    ensureVideoSource();
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video
+      .play()
+      .then(() => {
+        if (userActivated) return;
+        isPreviewing = true;
+        syncPlayState();
+      })
+      .catch(() => {
+        // Se o navegador bloquear autoplay mudo, mantém capa leve com botão Play
+      });
+  };
+
+  const scheduleBackgroundPreview = () => {
+    if (previewScheduled || userActivated) return;
+    previewScheduled = true;
+
+    const triggerWhenVisible = () => {
+      if (userActivated) return;
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              obs.disconnect();
+              startMutedBackgroundPreview();
+            }
+          },
+          { threshold: 0.15 }
+        );
+        obs.observe(frame);
+      } else {
+        startMutedBackgroundPreview();
+      }
+    };
+
+    const runAfterPaint = () => {
+      window.setTimeout(triggerWhenVisible, 1600);
+    };
+
+    if (document.readyState === 'complete') {
+      runAfterPaint();
+    } else {
+      window.addEventListener('load', runAfterPaint, { once: true });
     }
   };
 
   const togglePlay = () => {
+    if (!userActivated || isPreviewing) {
+      startFromBeginningWithAudio();
+      return;
+    }
     if (video.paused || video.ended) {
-      stage.classList.add('is-started');
-      ensureVideoSource();
-      video.play().then(syncPlayState).catch(() => {
-        syncPlayState();
-      });
+      if (video.ended) {
+        video.currentTime = 0;
+      }
+      video.play().then(syncPlayState).catch(() => syncPlayState());
     } else {
       video.pause();
       syncPlayState();
     }
   };
 
+  soundOverlay?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    startFromBeginningWithAudio();
+  });
   bigPlay.addEventListener('click', (e) => {
     e.stopPropagation();
     togglePlay();
@@ -109,7 +246,9 @@ function initHeroVsl(): void {
   video.addEventListener('play', syncPlayState);
   video.addEventListener('playing', syncPlayState);
   video.addEventListener('pause', syncPlayState);
+  video.addEventListener('volumechange', syncVolumeState);
   video.addEventListener('ended', () => {
+    if (!userActivated) return;
     stage.classList.remove('is-started');
     syncPlayState();
     syncProgress();
@@ -118,15 +257,23 @@ function initHeroVsl(): void {
   video.addEventListener('timeupdate', syncProgress);
 
   muteBtn.addEventListener('click', () => {
+    if (isPreviewing && !userActivated) {
+      startFromBeginningWithAudio();
+      return;
+    }
     video.muted = !video.muted;
-    setSvgVisible(iconVol, !video.muted);
-    setSvgVisible(iconMuted, video.muted);
-    muteBtn.setAttribute('aria-label', video.muted ? 'Ativar som' : 'Silenciar vídeo');
+    if (!video.muted && video.volume === 0) video.volume = 1;
+    syncVolumeState();
   });
 
   syncPlayState();
+  scheduleBackgroundPreview();
 
   progressWrap.addEventListener('click', (e) => {
+    if (isPreviewing && !userActivated) {
+      startFromBeginningWithAudio();
+      return;
+    }
     const dur = video.duration;
     if (!Number.isFinite(dur) || dur <= 0) return;
     const rect = progressWrap.getBoundingClientRect();
@@ -216,9 +363,9 @@ function scheduleBelowFoldAndTracking(): void {
   const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void })
     .requestIdleCallback;
   if (idle) {
-    idle(bootDeferred, { timeout: 1500 });
+    idle(bootDeferred, { timeout: 1800 });
   } else {
-    window.setTimeout(bootDeferred, 800);
+    window.setTimeout(bootDeferred, 1200);
   }
   window.addEventListener('load', bootDeferred, { once: true });
 

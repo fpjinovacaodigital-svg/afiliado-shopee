@@ -33,13 +33,31 @@
     <meta name="twitter:description" content="Curso independente para afiliados Shopee. Aprenda pelo celular, sem estoque e sem precisar aparecer." />
     <meta name="twitter:image" content="https://afiliado-shopee-fawn.vercel.app/og-share.jpg" />
 
-    <link rel="preload" as="image" href="/assets/video-poster-v5.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/video-poster-v6-640.avif 640w, /assets/video-poster-v6-960.avif 960w, /assets/video-poster-v6-1280.avif 1280w" imagesizes="(max-width: 680px) calc(100vw - 40px), 974px" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/logo-v6.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link id="gfonts" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;600;700&display=swap" />
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;600;700&display=swap" />
     </noscript>
+    <style>
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      html,body{background:#000;color:#fff;font-family:'Poppins','Montserrat',system-ui,-apple-system,sans-serif;overflow-x:clip;line-height:1.5}
+      img{max-width:100%;height:auto;display:block}
+      .container{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+      .hero-section{position:relative;background:#060100 url('/assets/section-bg-v6.webp') center top/cover no-repeat;padding:64px 0 60px;min-height:980px;display:flex;flex-direction:column;justify-content:center}
+      .hero-container{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center}
+      .hero-logo-wrap{margin-bottom:18px}
+      .hero-logo{width:372px;height:auto;margin:0 auto}
+      .hero-proof-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(20,8,2,.85);border:1px solid rgba(255,95,0,.45);font-size:12.5px;color:#eaeaea;margin-bottom:18px}
+      .pill-stars{color:#ffb800;letter-spacing:1px}
+      .hero-headline{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:27px;line-height:1.26;text-transform:uppercase;color:#fff;max-width:860px;margin-bottom:12px}
+      .video-frame{width:100%;max-width:974px;border:2.5px solid #ff5500;border-radius:6px;overflow:hidden;background:#000}
+      .video-stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+      .video-poster-picture,.video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+      @media(max-width:680px){.hero-section{min-height:auto;padding:54px 0 48px;background-image:url('/assets/section-bg-v6-mobile.webp')}.hero-logo{width:250px}.hero-headline{font-size:18px}}
+    </style>
 
     <script type="application/ld+json">
       {
@@ -85,7 +103,7 @@
 
     <div class="container hero-container">
       <div class="hero-logo-wrap">
-        <img src="/assets/logo.png" alt="Afiliado Shopee" class="brand-logo hero-logo" />
+        <img src="/assets/logo-v6.webp" alt="Afiliado Shopee" class="brand-logo hero-logo" width="390" height="76" decoding="async" />
       </div>
 
       <div class="hero-proof-pill">
@@ -104,17 +122,21 @@
           <video
             id="vslVideo"
             class="vsl-video"
-            data-src="/assets/video-vsl.mp4" width="1280" height="720" poster="/assets/video-poster-v5.jpg"
+            data-src="/assets/video-vsl.mp4" width="1280" height="720" poster="/assets/video-poster-v6-640.webp"
             preload="none"
             playsinline
           ></video>
 
-          <img src="/assets/video-poster-v5.jpg" alt="Apresentação oficial Afiliado Shopee" class="video-poster" id="vslPoster" width="1280" height="720" fetchpriority="high" decoding="async" />
+          <picture class="video-poster-picture">
+            <source type="image/avif" srcset="/assets/video-poster-v6-640.avif 640w, /assets/video-poster-v6-960.avif 960w, /assets/video-poster-v6-1280.avif 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 974px" />
+            <source type="image/webp" srcset="/assets/video-poster-v6-640.webp 640w, /assets/video-poster-v6-960.webp 960w, /assets/video-poster-v6-1280.webp 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 974px" />
+            <img src="/assets/video-poster-v6-960.webp" alt="Apresentação oficial Afiliado Shopee" class="video-poster" id="vslPoster" width="1280" height="720" fetchpriority="high" decoding="async" />
+          </picture>
 
           <!-- Overlay gráfico vetorial nítido sobre a foto realista da mulher -->
           <div class="poster-art-overlay" id="vslArtOverlay">
             <div class="poster-left-copy">
-              <img src="/assets/logo.png" alt="Afiliado Shopee" class="poster-mini-logo" />
+              <img src="/assets/logo-v6.webp" alt="Afiliado Shopee" class="poster-mini-logo" width="390" height="76" decoding="async" />
               <p class="poster-claim">
                 SEJA UM AFILIADO DA SHOPEE<br />
                 E FAÇA RENDA EXTRA DE ATÉ<br />
@@ -146,6 +168,22 @@
           <button type="button" class="video-big-play" id="vslBigPlay" aria-label="Reproduzir vídeo">
             <span class="play-blue-circle">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </button>
+
+          <!-- Overlay animado estilo VSL: vídeo rodando em segundo plano -> clique reinicia de 00:00 com áudio -->
+          <button type="button" class="vsl-sound-overlay" id="vslSoundOverlay" aria-label="Seu vídeo já começou, clique para ouvir do início" hidden>
+            <span class="vsl-sound-card">
+              <span class="vsl-sound-top">SEU VÍDEO JÁ COMEÇOU</span>
+              <span class="vsl-vol-anim" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path class="vsl-vol-speaker" d="M10 24H19L31 13V51L19 40H10C8.34 40 7 38.66 7 37V27C7 25.34 8.34 24 10 24Z" fill="#FFFFFF" />
+                  <path class="vsl-wave-1" d="M38 24.5C41 26.8 42.5 29.3 42.5 32C42.5 34.7 41 37.2 38 39.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+                  <path class="vsl-wave-2" d="M44 18.5C48.8 22.1 51.2 26.7 51.2 32C51.2 37.3 48.8 41.9 44 45.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+                  <path class="vsl-wave-3" d="M50 12.5C56.4 17.5 59.5 24 59.5 32C59.5 40 56.4 46.5 50 51.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="vsl-sound-bottom">CLIQUE PARA OUVIR</span>
             </span>
           </button>
         </div>
@@ -198,7 +236,7 @@
   <section class="why-section" id="por-que">
     <div class="container why-grid">
       <div class="why-media">
-        <img src="/assets/por-que-foguete.png" alt="Celular com vendas Shopee e foguete decolando" class="why-img" />
+        <img src="/assets/por-que-foguete-v6.webp" alt="Celular com vendas Shopee e foguete decolando" class="why-img" width="390" height="504" loading="lazy" decoding="async" />
       </div>
 
       <div class="why-content">
@@ -331,7 +369,7 @@
   <section class="curriculum-section" id="conteudo">
     <div class="container curriculum-grid">
       <div class="curriculum-media">
-        <img src="/assets/aprender-mulher.png" alt="Aluna comemorando comissões da Shopee no celular" class="curriculum-img" />
+        <img src="/assets/aprender-mulher-v6.webp" alt="Aluna comemorando comissões da Shopee no celular" class="curriculum-img" width="430" height="417" loading="lazy" decoding="async" />
       </div>
 
       <div class="curriculum-content">
@@ -394,7 +432,7 @@
                 </div>
                 <div class="wa-ios-header">
                   <span class="wa-ios-back">‹ 6</span>
-                  <img src="/assets/avatar-1.jpg" alt="Rafaela Araújo" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-1-v6.webp" alt="Rafaela Araújo" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info">
                     <strong>Rafaela Araújo</strong>
                     <small>online</small>
@@ -432,7 +470,7 @@
                 </div>
                 <div class="wa-and-header">
                   <span class="wa-and-back">←</span>
-                  <img src="/assets/avatar-2.jpg" alt="Juliana Mendes" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-2-v6.webp" alt="Juliana Mendes" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info wa-hdr-white">
                     <strong>Juliana Mendes</strong>
                     <small>online</small>
@@ -470,7 +508,7 @@
                 </div>
                 <div class="wa-dark-header">
                   <span class="wa-and-back">←</span>
-                  <img src="/assets/avatar-3.jpg" alt="Camila Teixeira" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-3-v6.webp" alt="Camila Teixeira" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info wa-hdr-white">
                     <strong>Camila Teixeira</strong>
                     <small>online</small>
@@ -505,7 +543,7 @@
                 </div>
                 <div class="wa-ios-header">
                   <span class="wa-ios-back">‹</span>
-                  <img src="/assets/avatar-4.jpg" alt="Patrícia Oliveira" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-4-v6.webp" alt="Patrícia Oliveira" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info">
                     <strong>Patrícia Oliveira</strong>
                     <small>visto por último hoje às 19:45</small>
@@ -541,7 +579,7 @@
                 </div>
                 <div class="wa-and-header">
                   <span class="wa-and-back">←</span>
-                  <img src="/assets/avatar-5.jpg" alt="Bruna Finanças" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-5-v6.webp" alt="Bruna Finanças" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info wa-hdr-white">
                     <strong>Bruna Finanças</strong>
                     <small>online</small>
@@ -582,7 +620,7 @@
                 </div>
                 <div class="wa-ios-header">
                   <span class="wa-ios-back">‹ 1</span>
-                  <img src="/assets/avatar-6.jpg" alt="Luana Dias" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-6-v6.webp" alt="Luana Dias" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info">
                     <strong>Luana Dias</strong>
                     <small>online</small>
@@ -616,7 +654,7 @@
                 </div>
                 <div class="wa-and-header">
                   <span class="wa-and-back">←</span>
-                  <img src="/assets/avatar-7.jpg" alt="Rodrigo Farias" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-7-v6.webp" alt="Rodrigo Farias" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info wa-hdr-white">
                     <strong>Rodrigo Farias</strong>
                     <small>online</small>
@@ -654,7 +692,7 @@
                 </div>
                 <div class="wa-dark-header">
                   <span class="wa-and-back">←</span>
-                  <img src="/assets/avatar-8.jpg" alt="Fernanda Costa" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-8-v6.webp" alt="Fernanda Costa" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info wa-hdr-white">
                     <strong>Fernanda Costa</strong>
                     <small>online</small>
@@ -688,7 +726,7 @@
                 </div>
                 <div class="wa-ios-header">
                   <span class="wa-ios-back">‹ 4</span>
-                  <img src="/assets/avatar-9.jpg" alt="Larissa Almeida" class="wa-hdr-avatar" />
+                  <img src="/assets/avatar-9-v6.webp" alt="Larissa Almeida" class="wa-hdr-avatar" width="30" height="30" loading="lazy" decoding="async" />
                   <div class="wa-hdr-info">
                     <strong>Larissa Almeida</strong>
                     <small>online</small>
@@ -744,102 +782,102 @@
       <div class="fat-marquee-viewport">
         <div class="fat-marquee-track">
           <!-- GRUPO 1 (12 PRINTS REAIS) -->
-          <article class="fat-card" data-lightbox="/assets/fat-1.jpg" data-caption="Comissões a receber na Shopee: R$ 26.427,90 validados">
-            <div class="fat-img-box"><img src="/assets/fat-1.jpg" alt="Comissões Shopee R$ 26.427,90" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-1-v6.webp" data-caption="Comissões a receber na Shopee: R$ 26.427,90 validados">
+            <div class="fat-img-box"><img src="/assets/fat-1-thumb-v6.webp" alt="Comissões Shopee R$ 26.427,90" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 26.427,90</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-2.jpg" data-caption="Performance diária na Shopee: 696 pedidos e R$ 548,90 de comissão em 1 dia">
-            <div class="fat-img-box"><img src="/assets/fat-2.jpg" alt="Comissão diária Shopee R$ 548,90" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-2-v6.webp" data-caption="Performance diária na Shopee: 696 pedidos e R$ 548,90 de comissão em 1 dia">
+            <div class="fat-img-box"><img src="/assets/fat-2-thumb-v6.webp" alt="Comissão diária Shopee R$ 548,90" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 548,90 / dia</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-3.jpg" data-caption="Minha Renda Shopee: R$ 18.330,62 em comissões validadas a receber">
-            <div class="fat-img-box"><img src="/assets/fat-3.jpg" alt="Comissões Shopee R$ 18.330,62" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-3-v6.webp" data-caption="Minha Renda Shopee: R$ 18.330,62 em comissões validadas a receber">
+            <div class="fat-img-box"><img src="/assets/fat-3-thumb-v6.webp" alt="Comissões Shopee R$ 18.330,62" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 18.330,62</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-4.jpg" data-caption="Performance em 1 dia: 1,5 mil pedidos e R$ 1,1 mil de comissão estimada">
-            <div class="fat-img-box"><img src="/assets/fat-4.jpg" alt="Comissão diária Shopee R$ 1,1 mil" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-4-v6.webp" data-caption="Performance em 1 dia: 1,5 mil pedidos e R$ 1,1 mil de comissão estimada">
+            <div class="fat-img-box"><img src="/assets/fat-4-thumb-v6.webp" alt="Comissão diária Shopee R$ 1,1 mil" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 1,1 mil / dia</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-5.jpg" data-caption="Comissões a receber: R$ 3.510,83 com entradas diárias entre R$ 695 e R$ 1.254">
-            <div class="fat-img-box"><img src="/assets/fat-5.jpg" alt="Comissões Shopee R$ 3.510,83" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-5-v6.webp" data-caption="Comissões a receber: R$ 3.510,83 com entradas diárias entre R$ 695 e R$ 1.254">
+            <div class="fat-img-box"><img src="/assets/fat-5-thumb-v6.webp" alt="Comissões Shopee R$ 3.510,83" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 3.510,83</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-6.jpg" data-caption="Insights 30 dias: R$ 519,3 mil em vendas e R$ 29,2 mil em comissões (+412%)">
-            <div class="fat-img-box"><img src="/assets/fat-6.jpg" alt="Comissão 30 dias Shopee R$ 29,2 mil" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-6-v6.webp" data-caption="Insights 30 dias: R$ 519,3 mil em vendas e R$ 29,2 mil em comissões (+412%)">
+            <div class="fat-img-box"><img src="/assets/fat-6-thumb-v6.webp" alt="Comissão 30 dias Shopee R$ 29,2 mil" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 29,2 mil / mês</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-7.jpg" data-caption="Pagamento Total faturado pela Shopee: R$ 28.014,31 de renda elegível">
-            <div class="fat-img-box"><img src="/assets/fat-7.jpg" alt="Pagamento Shopee R$ 28.014,31" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-7-v6.webp" data-caption="Pagamento Total faturado pela Shopee: R$ 28.014,31 de renda elegível">
+            <div class="fat-img-box"><img src="/assets/fat-7-thumb-v6.webp" alt="Pagamento Shopee R$ 28.014,31" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 28.014,31</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-8.jpg" data-caption="Performance diária: 17,6 mil cliques, 1,3 mil pedidos e R$ 907,40 em 1 dia">
-            <div class="fat-img-box"><img src="/assets/fat-8.jpg" alt="Comissão diária Shopee R$ 907,40" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-8-v6.webp" data-caption="Performance diária: 17,6 mil cliques, 1,3 mil pedidos e R$ 907,40 em 1 dia">
+            <div class="fat-img-box"><img src="/assets/fat-8-thumb-v6.webp" alt="Comissão diária Shopee R$ 907,40" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 907,40 / dia</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-9.jpg" data-caption="Evolução nos últimos 30 dias: 227 pedidos e R$ 1,7 mil de comissão (+205%)">
-            <div class="fat-img-box"><img src="/assets/fat-9.jpg" alt="Comissão 30 dias Shopee R$ 1,7 mil" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-9-v6.webp" data-caption="Evolução nos últimos 30 dias: 227 pedidos e R$ 1,7 mil de comissão (+205%)">
+            <div class="fat-img-box"><img src="/assets/fat-9-thumb-v6.webp" alt="Comissão 30 dias Shopee R$ 1,7 mil" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 1,7 mil (+205%)</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-10.jpg" data-caption="Performance diária: 7,8 mil cliques, 426 pedidos e R$ 527,50 em 1 dia">
-            <div class="fat-img-box"><img src="/assets/fat-10.jpg" alt="Comissão diária Shopee R$ 527,50" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-10-v6.webp" data-caption="Performance diária: 7,8 mil cliques, 426 pedidos e R$ 527,50 em 1 dia">
+            <div class="fat-img-box"><img src="/assets/fat-10-thumb-v6.webp" alt="Comissão diária Shopee R$ 527,50" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 527,50 / dia</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-11.jpg" data-caption="Histórico de pagamentos recebidos na Shopee: R$ 1.028,29 crescendo mês a mês">
-            <div class="fat-img-box"><img src="/assets/fat-11.jpg" alt="Histórico de pagamento Shopee R$ 1.028,29" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-11-v6.webp" data-caption="Histórico de pagamentos recebidos na Shopee: R$ 1.028,29 crescendo mês a mês">
+            <div class="fat-img-box"><img src="/assets/fat-11-thumb-v6.webp" alt="Histórico de pagamento Shopee R$ 1.028,29" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 1.028,29 pagos</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-12.jpg" data-caption="Shopee Video: 36,4 mil pedidos, R$ 27,3 mil de comissão estimada e pagamento de R$ 28.014,31">
-            <div class="fat-img-box"><img src="/assets/fat-12.jpg" alt="Shopee Video R$ 27,3 mil em comissão" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-12-v6.webp" data-caption="Shopee Video: 36,4 mil pedidos, R$ 27,3 mil de comissão estimada e pagamento de R$ 28.014,31">
+            <div class="fat-img-box"><img src="/assets/fat-12-thumb-v6.webp" alt="Shopee Video R$ 27,3 mil em comissão" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 27,3 mil / mês</strong><span>🔍 Ampliar</span></div>
           </article>
 
           <!-- GRUPO 2 (CÓPIA PARA LOOP HORIZONTAL INFINITO SEM QUEBRA) -->
-          <article class="fat-card" data-lightbox="/assets/fat-1.jpg" data-caption="Comissões a receber na Shopee: R$ 26.427,90 validados" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-1.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-1-v6.webp" data-caption="Comissões a receber na Shopee: R$ 26.427,90 validados" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-1-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 26.427,90</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-2.jpg" data-caption="Performance diária na Shopee: 696 pedidos e R$ 548,90 de comissão em 1 dia" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-2.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-2-v6.webp" data-caption="Performance diária na Shopee: 696 pedidos e R$ 548,90 de comissão em 1 dia" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-2-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 548,90 / dia</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-3.jpg" data-caption="Minha Renda Shopee: R$ 18.330,62 em comissões validadas a receber" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-3.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-3-v6.webp" data-caption="Minha Renda Shopee: R$ 18.330,62 em comissões validadas a receber" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-3-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 18.330,62</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-4.jpg" data-caption="Performance em 1 dia: 1,5 mil pedidos e R$ 1,1 mil de comissão estimada" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-4.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-4-v6.webp" data-caption="Performance em 1 dia: 1,5 mil pedidos e R$ 1,1 mil de comissão estimada" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-4-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 1,1 mil / dia</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-5.jpg" data-caption="Comissões a receber: R$ 3.510,83 com entradas diárias entre R$ 695 e R$ 1.254" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-5.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-5-v6.webp" data-caption="Comissões a receber: R$ 3.510,83 com entradas diárias entre R$ 695 e R$ 1.254" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-5-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 3.510,83</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-6.jpg" data-caption="Insights 30 dias: R$ 519,3 mil em vendas e R$ 29,2 mil em comissões (+412%)" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-6.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-6-v6.webp" data-caption="Insights 30 dias: R$ 519,3 mil em vendas e R$ 29,2 mil em comissões (+412%)" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-6-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 29,2 mil / mês</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-7.jpg" data-caption="Pagamento Total faturado pela Shopee: R$ 28.014,31 de renda elegível" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-7.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-7-v6.webp" data-caption="Pagamento Total faturado pela Shopee: R$ 28.014,31 de renda elegível" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-7-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 28.014,31</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-8.jpg" data-caption="Performance diária: 17,6 mil cliques, 1,3 mil pedidos e R$ 907,40 em 1 dia" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-8.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-8-v6.webp" data-caption="Performance diária: 17,6 mil cliques, 1,3 mil pedidos e R$ 907,40 em 1 dia" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-8-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 907,40 / dia</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-9.jpg" data-caption="Evolução nos últimos 30 dias: 227 pedidos e R$ 1,7 mil de comissão (+205%)" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-9.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-9-v6.webp" data-caption="Evolução nos últimos 30 dias: 227 pedidos e R$ 1,7 mil de comissão (+205%)" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-9-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 1,7 mil (+205%)</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-10.jpg" data-caption="Performance diária: 7,8 mil cliques, 426 pedidos e R$ 527,50 em 1 dia" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-10.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-10-v6.webp" data-caption="Performance diária: 7,8 mil cliques, 426 pedidos e R$ 527,50 em 1 dia" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-10-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 527,50 / dia</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-11.jpg" data-caption="Histórico de pagamentos recebidos na Shopee: R$ 1.028,29 crescendo mês a mês" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-11.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-11-v6.webp" data-caption="Histórico de pagamentos recebidos na Shopee: R$ 1.028,29 crescendo mês a mês" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-11-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 1.028,29 pagos</strong><span>🔍 Ampliar</span></div>
           </article>
-          <article class="fat-card" data-lightbox="/assets/fat-12.jpg" data-caption="Shopee Video: 36,4 mil pedidos, R$ 27,3 mil de comissão estimada e pagamento de R$ 28.014,31" aria-hidden="true">
-            <div class="fat-img-box"><img src="/assets/fat-12.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <article class="fat-card" data-lightbox="/assets/fat-12-v6.webp" data-caption="Shopee Video: 36,4 mil pedidos, R$ 27,3 mil de comissão estimada e pagamento de R$ 28.014,31" aria-hidden="true">
+            <div class="fat-img-box"><img src="/assets/fat-12-thumb-v6.webp" alt="" width="320" height="265" loading="lazy" decoding="async" /></div>
             <div class="fat-bar"><strong>R$ 27,3 mil / mês</strong><span>🔍 Ampliar</span></div>
           </article>
         </div>
@@ -854,7 +892,7 @@
   <section class="offer-section" id="oferta">
     <div class="container offer-container">
       <div class="offer-card">
-        <img src="/assets/logo.png" alt="Shopee Curso" class="brand-logo offer-logo" loading="lazy" decoding="async" />
+        <img src="/assets/logo-v6.webp" alt="Shopee Curso" class="brand-logo offer-logo" width="390" height="76" loading="lazy" decoding="async" />
 
         <h2 class="offer-heading">OFERTA ESPECIAL</h2>
 
@@ -904,7 +942,7 @@
     <div class="container">
       <div class="guarantee-row">
         <div class="guarantee-badge-wrap">
-          <img src="/assets/garantia-7-dias.png" alt="Garantia Condicional 7 Dias" class="guarantee-img" />
+          <img src="/assets/garantia-7-dias-v6.webp" alt="Garantia Condicional 7 Dias" class="guarantee-img" width="242" height="242" loading="lazy" decoding="async" />
         </div>
         <div class="guarantee-text-wrap">
           <p>
@@ -990,7 +1028,7 @@
     </div>
 
     <div class="container footer-container">
-      <img src="/assets/logo.png" alt="Shopee Curso" class="brand-logo footer-logo" loading="lazy" decoding="async" />
+      <img src="/assets/logo-v6.webp" alt="Shopee Curso" class="brand-logo footer-logo" width="390" height="76" loading="lazy" decoding="async" />
 
       <nav class="footer-links" aria-label="Links institucionais">
         <a href="/termos.html">Termos de Uso</a>
