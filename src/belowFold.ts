@@ -1,7 +1,11 @@
+import { initCookieConsent } from './cookieConsent';
+
 /**
  * Chunk carregado sob demanda (abaixo da dobra) para manter o JS inicial mínimo
  */
 export function initBelowFoldInteractions(): void {
+  // 0. Banner e preferências de cookies LGPD (canto inferior esquerdo, sem impacto no LCP/CLS)
+  initCookieConsent();
   // 1. Contador da Oferta Especial (59:33)
   {
     const minEl = document.getElementById('cdMinutes');

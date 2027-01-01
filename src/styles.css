@@ -1566,3 +1566,255 @@ button, a, .fat-card {
   }
 }
 
+/* =========================================================
+   CONTROLE DE COOKIES & PRIVACIDADE (LGPD — CANTO INFERIOR ESQUERDO)
+   ========================================================= */
+.cc-banner {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 950;
+  width: min(372px, calc(100vw - 24px));
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.36);
+  padding: 20px 20px 18px;
+  text-align: left;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.cc-banner[hidden],
+.cc-main-view[hidden],
+.cc-custom-view[hidden],
+.cc-reopen-btn[hidden] {
+  display: none !important;
+}
+
+.cc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cc-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.25;
+}
+
+.cc-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #52525B;
+  background: #F4F4F5;
+  border: 1px solid #E4E4E7;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.cc-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3F3F46;
+  margin-bottom: 8px;
+}
+
+.cc-policy-link {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin-bottom: 18px;
+}
+
+.cc-policy-link:hover {
+  color: #FF5500;
+}
+
+.cc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cc-actions-custom {
+  margin-top: 14px;
+  justify-content: flex-end;
+}
+
+.cc-btn-link {
+  background: transparent;
+  border: none;
+  padding: 8px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #3F3F46;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cc-btn-link:hover {
+  color: #111111;
+}
+
+.cc-btn-outline,
+.cc-btn-solid {
+  min-height: 40px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.cc-btn-outline {
+  background: #FFFFFF;
+  color: #111111;
+  border: 1.5px solid #3F3F46;
+}
+
+.cc-btn-outline:hover {
+  background: #F4F4F5;
+}
+
+.cc-btn-solid {
+  background: #111111;
+  color: #FFFFFF;
+  border: 1.5px solid #111111;
+}
+
+.cc-btn-solid:hover {
+  background: #27272A;
+}
+
+.cc-custom-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+}
+
+.cc-pref-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cc-pref-text strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.cc-pref-text small {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #52525B;
+}
+
+.cc-switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.cc-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.cc-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #CBD5E1;
+  transition: background 0.18s ease;
+}
+
+.cc-slider::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transition: transform 0.18s ease;
+}
+
+.cc-switch input:checked + .cc-slider {
+  background: #111111;
+}
+
+.cc-switch input:checked + .cc-slider::before {
+  transform: translateX(16px);
+}
+
+.cc-switch-locked .cc-slider {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cc-reopen-btn {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 940;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(17, 17, 17, 0.9);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.cc-reopen-btn:hover {
+  transform: scale(1.06);
+  background: #FF5500;
+}
+
+@media (max-width: 480px) {
+  .cc-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 16px 16px 14px;
+  }
+  .cc-btn-outline,
+  .cc-btn-solid {
+    padding: 9px 15px;
+    font-size: 12.5px;
+  }
+}
+

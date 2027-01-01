@@ -31,8 +31,42 @@ function getConfiguredPixelId(): string {
 
 let initialized = false;
 let viewContentSent = false;
+let marketingConsentRevoked = false;
+
+function readInitialMarketingRevoked(): boolean {
+  try {
+    const raw = window.localStorage.getItem('sc_cookie_consent_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw) as { marketing?: boolean };
+      if (parsed.marketing === false) return true;
+    }
+  } catch {
+    // ignore storage restriction
+  }
+  return false;
+}
+
+export function applyMarketingConsent(allowed: boolean): void {
+  marketingConsentRevoked = !allowed;
+  if (!allowed) {
+    if (window.fbq) {
+      window.fbq('consent', 'revoke');
+    }
+    return;
+  }
+  if (window.fbq) {
+    window.fbq('consent', 'grant');
+  }
+  if (!initialized) {
+    initMetaPixelDeferred();
+  }
+}
 
 export function initMetaPixelDeferred(): boolean {
+  if (marketingConsentRevoked || readInitialMarketingRevoked()) {
+    marketingConsentRevoked = true;
+    return false;
+  }
   const pixelId = getConfiguredPixelId();
   if (!pixelId) return false;
   if (initialized) return true;
@@ -57,6 +91,7 @@ export function initMetaPixelDeferred(): boolean {
     document.head.appendChild(script);
   }
 
+  window.fbq('consent', 'grant');
   window.fbq('init', pixelId);
   window.fbq('track', 'PageView');
   return true;
