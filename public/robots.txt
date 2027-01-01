@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /obrigado.html
 
-Sitemap: https://afiliado-shopee-fawn.vercel.app/sitemap.xml
+Sitemap: https://shopeeafiliado.cursodosaber.com.br/sitemap.xml
