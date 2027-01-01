@@ -412,7 +412,7 @@ button { font-family: inherit; cursor: pointer; }
   inset: 0;
   z-index: 5;
   border: none;
-  background: rgba(0, 0, 0, 0.14);
+  background: rgba(0, 0, 0, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -425,57 +425,58 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .vsl-sound-card {
-  width: min(86%, 430px);
-  padding: 24px 26px;
-  border-radius: 16px;
-  border: 2.5px solid #FFFFFF;
-  background: linear-gradient(135deg, rgba(242, 92, 34, 0.92) 0%, rgba(226, 62, 22, 0.92) 100%);
+  width: min(56%, 320px);
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(135deg, rgba(242, 92, 34, 0.80) 0%, rgba(226, 62, 22, 0.82) 100%);
+  backdrop-filter: blur(3px);
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.58),
-    0 0 0 6px rgba(255, 85, 0, 0.24);
+    0 12px 32px rgba(0, 0, 0, 0.48),
+    0 0 0 5px rgba(255, 85, 0, 0.22);
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   animation: vslCardPulse 2.2s ease-in-out infinite;
 }
 
 .vsl-sound-overlay:hover .vsl-sound-card {
-  transform: scale(1.035);
+  transform: scale(1.04);
   box-shadow:
-    0 20px 46px rgba(0, 0, 0, 0.65),
-    0 0 0 10px rgba(255, 105, 0, 0.32);
+    0 16px 38px rgba(0, 0, 0, 0.56),
+    0 0 0 8px rgba(255, 105, 0, 0.30);
 }
 
 .vsl-sound-top,
 .vsl-sound-bottom {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.35px;
   text-transform: uppercase;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
   line-height: 1.2;
 }
 
 .vsl-sound-top {
-  font-size: 19px;
+  font-size: 15.5px;
 }
 
 .vsl-sound-bottom {
-  font-size: 16px;
-  background: rgba(0, 0, 0, 0.2);
-  padding: 6px 16px;
+  font-size: 13.5px;
+  background: rgba(0, 0, 0, 0.24);
+  padding: 5px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.38);
 }
 
 .vsl-vol-anim {
-  width: 68px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -483,9 +484,9 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .vsl-vol-anim svg {
-  width: 64px;
-  height: 64px;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
 }
 
 .vsl-vol-speaker {
@@ -1404,11 +1405,11 @@ button { font-family: inherit; cursor: pointer; }
   .poster-notif-card { display: none; }
   .play-blue-circle { width: 58px; height: 58px; }
   .play-blue-circle svg { width: 26px; height: 26px; }
-  .vsl-sound-card { width: 88%; padding: 12px 14px; gap: 6px; border-radius: 12px; border-width: 2px; }
-  .vsl-sound-top { font-size: 12.5px; }
-  .vsl-sound-bottom { font-size: 11px; padding: 4px 12px; }
-  .vsl-vol-anim { width: 42px; height: 42px; }
-  .vsl-vol-anim svg { width: 38px; height: 38px; }
+  .vsl-sound-card { width: 70%; max-width: 230px; padding: 10px 12px; gap: 5px; border-radius: 12px; border-width: 2px; }
+  .vsl-sound-top { font-size: 11.5px; }
+  .vsl-sound-bottom { font-size: 10.5px; padding: 4px 10px; }
+  .vsl-vol-anim { width: 34px; height: 34px; }
+  .vsl-vol-anim svg { width: 32px; height: 32px; }
   .benefits-grid, .secrets-grid { grid-template-columns: 1fr; }
   .carousel-slide { flex: 0 0 100%; }
   .fat-marquee-title { font-size: 21px; }

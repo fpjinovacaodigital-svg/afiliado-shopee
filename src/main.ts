@@ -206,7 +206,8 @@ function initHeroVsl(): void {
     };
 
     const runAfterPaint = () => {
-      window.setTimeout(triggerWhenVisible, 1600);
+      // Mantém a capa da mulher visível por 2.6s antes de iniciar o vídeo mudo em segundo plano
+      window.setTimeout(triggerWhenVisible, 2600);
     };
 
     if (document.readyState === 'complete') {
