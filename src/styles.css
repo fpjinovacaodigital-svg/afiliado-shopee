@@ -1503,9 +1503,12 @@ button, a, .fat-card {
 }
 
 .cta-btn:active,
-.carousel-arrow:active,
 .faq-question:active {
   transform: scale(0.98);
+}
+
+.carousel-arrow:active {
+  transform: translateY(-50%) scale(0.96);
 }
 
 @media (max-width: 680px) {
